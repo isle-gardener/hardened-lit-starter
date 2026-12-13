@@ -26,6 +26,19 @@ When you add major new functionality, add automated tests for it. Tests live in 
 
 ## 5. Git Workflow
 
+- To contribute to this template, fork it and open a PR against `main`.
 - Commit messages: follow [Conventional Commits](https://www.conventionalcommits.org/), using the format `type(scope): subject`.
 - PR title: follow the commit message format.
 - Automated checks: every PR runs CI and CodeQL code scanning. All required checks must pass before merging.
+
+
+## 6. Maintainers
+
+This project is currently maintained solely by the repository owner:
+
+- Scope: Settings, Secrets and variables, Security Advisories, Releases
+- Responsibilities: review, merge, release, dependency updates,
+  vulnerability reports
+
+Dependabot only opens update PRs. Interested in helping maintain
+this project? Open an issue

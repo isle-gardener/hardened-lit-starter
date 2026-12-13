@@ -26,6 +26,17 @@
 
 ## 5. Git 工作流程
 
+- 貢獻本樣板請 fork 後提交 PR 至 `main`
 - Commit 訊息：遵循 [Conventional Commits](https://www.conventionalcommits.org/)，格式為 `type(scope): subject`
 - PR 標題：沿用 Commit 訊息格式
 - 自動檢查：每個 PR 都會執行 CI 與 CodeQL 程式碼掃描，所有必要檢查通過後才會合併
+
+
+## 6. 維護者
+
+本專案目前由 repo 擁有者獨立維護：
+
+- 管理範圍：Settings, Secrets and variables, Security Advisories, Releases
+- 職責：審核、合併、發佈、更新相依性套件、處理漏洞回報
+
+Dependabot 僅開啟更新 PR；有意協助維護者，請在 Issue 討論。
