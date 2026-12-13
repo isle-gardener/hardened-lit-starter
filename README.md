@@ -26,6 +26,22 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 - **Dev environment**: Runs as non-root with all Linux capabilities dropped; processes cannot gain higher privileges at runtime
 
 
+## How It Works
+
+```mermaid
+flowchart TD
+  N[npm registry] -->|packages| P[pnpm]
+  Dev[Developer] -->|source, APP_LANG| B[esbuild script]
+  P -->|dependencies| B
+  B -->|build output| D[dist/]
+  D -->|serve| S[Dev server]
+  U[User] -->|open page| Br[Browser: Lit app]
+  S -->|HTML, JS, CSP| Br
+```
+GitHub Actions runs checks, tests, and the build on pushes and
+pull requests to `main`.
+
+
 ## Getting Started
 
 **Requirements:**

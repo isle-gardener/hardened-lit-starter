@@ -26,6 +26,21 @@
 - **開發環境**：以非 root 執行並移除所有系統權限 (capabilities)，限制 Process 在執行期間取得比目前更高的權限
 
 
+## 運作方式
+
+```mermaid
+flowchart TD
+  N[npm registry] -->|packages| P[pnpm]
+  Dev[Developer] -->|source, APP_LANG| B[esbuild script]
+  P -->|dependencies| B
+  B -->|build output| D[dist/]
+  D -->|serve| S[Dev server]
+  U[User] -->|open page| Br[Browser: Lit app]
+  S -->|HTML, JS, CSP| Br
+```
+推送或對 `main` 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
+
+
 ## 快速開始
 
 **環境需求：**
