@@ -34,11 +34,12 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 
 **Steps:**
 
-1. Open this repo in VS Code
-2. Run **Reopen in Container** to reopen the project in the container
-3. Dependencies install automatically; please wait
-4. Copy `.env.development.example` to `.env.development`
-5. Run `pnpm dev`, then open http://127.0.0.1:8000
+1. Click **Use this template** to create your own repo, then clone it
+2. Open this repo in VS Code
+3. Run **Reopen in Container** to reopen the project in the container
+4. Dependencies install automatically; please wait
+5. Copy `.env.development.example` to `.env.development`
+6. Run `pnpm dev`, then open http://127.0.0.1:8000
 
 
 ## Commands

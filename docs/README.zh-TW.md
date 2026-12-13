@@ -34,11 +34,12 @@
 
 **啟動步驟：**
 
-1. 使用 VS Code 開啟此 repo
-2. 執行 **Reopen in Container** 在容器中重新開啟
-3. 相依性套件會自動安裝，請稍待
-4. 將 `.env.development.example` 複製為 `.env.development`
-5. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
+1. 點選 **Use this template** 建立自己的 repo，再 clone 到本機
+2. 使用 VS Code 開啟此 repo
+3. 執行 **Reopen in Container** 在容器中重新開啟
+4. 相依性套件會自動安裝，請稍待
+5. 將 `.env.development.example` 複製為 `.env.development`
+6. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
 
 
 ## 常用指令
