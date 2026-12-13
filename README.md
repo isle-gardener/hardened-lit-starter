@@ -14,8 +14,11 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 - **Tech stack**:
     - Lit 3 + TypeScript (strict mode), bundled with esbuild
 - **Package security**:
+    - Third-party packages are kept to a minimum
     - Dependencies pinned to exact versions; packages must be at least 7 days old to install
+    - Fetched from the npm registry with pnpm; CI does not allow changes to `pnpm-lock.yaml`
     - Install scripts disabled, except for esbuild
+    - Updates and vulnerabilities tracked with Dependabot and `pnpm audit`
 - **Content security**:
     - Strict Content Security Policy (CSP) to block unauthorized inline scripts
     - Trusted Types enforced to block XSS from raw HTML string injection

@@ -14,8 +14,11 @@
 - **技術架構**：
     - Lit 3 + TypeScript 嚴格模式，使用 esbuild Bundling
 - **套件安全**：
+    - 盡量少用第三方套件
     - 相依性套件鎖定精確版本號，至少發佈 7 天後才可安裝
+    - 以 pnpm 從 npm registry 取得，CI 不允許變動 `pnpm-lock.yaml`
     - 停用套件安裝時自動執行的腳本 (Install Scripts)，僅允許 esbuild 執行
+    - 以 Dependabot 與 `pnpm audit` 追蹤更新及漏洞
 - **內容安全**：
     - 嚴格的內容安全政策 (CSP)，阻擋未授權的 inline script
     - 啟用 Trusted Types，阻擋以字串直接寫入 HTML 造成的 XSS
