@@ -4,9 +4,9 @@
 
 以 [Lit](https://lit.dev/) 與 TypeScript 建立的最小化樣板，採用安全性優先的設計
 
-[![CI](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/github/license/terrarium-dev/hardened-lit-starter)](../LICENSE)
+[![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/github/license/isle-gardener/hardened-lit-starter)](../LICENSE)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/projects/18019)
 
 ## 特色

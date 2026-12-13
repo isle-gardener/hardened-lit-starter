@@ -4,9 +4,9 @@
 
 A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScript
 
-[![CI](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/github/license/terrarium-dev/hardened-lit-starter)](LICENSE)
+[![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/github/license/isle-gardener/hardened-lit-starter)](LICENSE)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/projects/18019)
 
 ## Features
