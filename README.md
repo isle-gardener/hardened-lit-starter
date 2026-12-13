@@ -7,7 +7,7 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 [![CI](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/terrarium-dev/hardened-lit-starter/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/github/license/terrarium-dev/hardened-lit-starter)](LICENSE)
-
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/projects/18019)
 
 ## Features
 
@@ -52,6 +52,11 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 | `pnpm check`     | Run the type check and ESLint                      |
 | `pnpm test`      | Run the unit tests                                 |
 | `pnpm test:report` | Run the unit tests and write a JUnit report to `docs/test-reports/` |
+
+
+## Contributing
+
+See [CONTRIBUTING](CONTRIBUTING.md).
 
 
 ## License
