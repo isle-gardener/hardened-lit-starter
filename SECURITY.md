@@ -18,9 +18,21 @@ Please include the following information where possible:
 - Steps to reproduce the issue or a proof of concept (PoC)
 - Potential impact
 
-Reports will be reviewed, and confirmed vulnerabilities will be addressed promptly.
+Reports are acknowledged and assessed within 14 days, and confirmed vulnerabilities will be addressed promptly.
 
 ## Scope
 
 - In scope: code and configuration maintained in this repository.
 - Out of scope: vulnerabilities in upstream dependencies (e.g., `lit`). Please report these directly to the respective upstream projects.
+
+
+## Security Assessment
+
+Last reviewed: 2026-12-13
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| Malicious or vulnerable dependency | High | Exact versions, 7-day delay, restricted install scripts, Dependabot, `pnpm audit` |
+| Cross-site scripting (XSS) | High | Strict CSP, Trusted Types |
+| CI/CD compromise | High | Least-privilege permissions, actions pinned to commit SHA, CodeQL |
+| Leaked secrets | High | Secret scanning push protection |
