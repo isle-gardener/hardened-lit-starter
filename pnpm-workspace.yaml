@@ -9,6 +9,7 @@ strictDepBuilds: true
 blockExoticSubdeps: true
 
 # 7-day cooldown (10,080 mins) for newly published packages
+# Keep in sync with Dependabot cooldown in .github/dependabot.yml
 minimumReleaseAge: 10080
 
 # Prevent downgrading package provenance/trust level
