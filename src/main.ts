@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { setLang } from './shared/i18n/i18n.ts';
+import { I18N_KEYS, setLang, t } from './shared/i18n/i18n.ts';
 
 setLang(__APP_LANG__);
 
@@ -9,11 +9,11 @@ class AppRoot extends LitElement {
 
   constructor() {
     super();
-    this.name = 'Lit';
+    this.name = 'World';
   }
 
   override render() {
-    return html`<h1>${this.name}</h1>`;
+    return html`<h1>${t(I18N_KEYS.UI.WELCOME, { displayName: this.name })}</h1>`;
   }
 }
 
