@@ -1,6 +1,6 @@
 import { I18N_KEYS, type MessageKey } from './i18n-keys.ts';
-import { enUS } from './locales/en-US.ts';
-import { zhTW } from './locales/zh-TW.ts';
+import { enUS } from './en-US/index.ts';
+import { zhTW } from './zh-TW/index.ts';
 
 export { I18N_KEYS };
 export type { MessageKey };

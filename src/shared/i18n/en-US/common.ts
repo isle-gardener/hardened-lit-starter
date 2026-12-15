@@ -1,10 +1,12 @@
-import type { MessageKey } from '../i18n-keys.ts';
+import { I18N_KEYS, type KeysOf } from '../i18n-keys.ts';
+
+type CommonKey = KeysOf<typeof I18N_KEYS.UI> | KeysOf<typeof I18N_KEYS.ERRORS>;
 
 /**
- * @module locales/en-US
- * @description English (United States) translation dictionary.
+ * @module en-US/common
+ * @description Shared UI and error messages (English, United States).
  */
-export const enUS: Record<MessageKey, string> = {
+export const common: Record<CommonKey, string> = {
   'ui.loading':              'Loading...',
   'ui.welcome':              'Hello, {displayName}',
   'errors.invalid_argument': 'An invalid argument was provided.',

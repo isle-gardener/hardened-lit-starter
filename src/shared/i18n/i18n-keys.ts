@@ -28,3 +28,4 @@ export const I18N_KEYS = {
 type ValueOf<T> = T extends string ? T : { [K in keyof T]: ValueOf<T[K]> }[keyof T];
 
 export type MessageKey = ValueOf<typeof I18N_KEYS>;
+export type KeysOf<T> = ValueOf<T>;

@@ -1,10 +1,12 @@
-import type { MessageKey } from '../i18n-keys.ts';
+import type { I18N_KEYS, KeysOf } from '../i18n-keys.ts';
+
+type CommonKey = KeysOf<typeof I18N_KEYS.UI> | KeysOf<typeof I18N_KEYS.ERRORS>;
 
 /**
- * @module locales/zh-TW
- * @description zh-TW translation dictionary.
+ * @module zh-TW/common
+ * @description Shared UI and error messages (Traditional Chinese, Taiwan).
  */
-export const zhTW: Record<MessageKey, string> = {
+export const common: Record<CommonKey, string> = {
   'ui.loading':              '載入中…',
   'ui.welcome':              '哈囉，{displayName}',
   'errors.invalid_argument': '提供的參數無效',
