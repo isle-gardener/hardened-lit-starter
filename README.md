@@ -44,6 +44,14 @@ GitHub Actions runs checks, tests, and the build on pushes and
 pull requests to `main`.
 
 
+## Releases
+
+See [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases) for changes in each version.
+
+> [!IMPORTANT]
+> Repos created from this template are not updated or notified automatically. To get notified of new releases, [watch the template repository](https://github.com/isle-gardener/hardened-lit-starter): **Watch > Custom > Releases**.
+
+
 ## Getting Started
 
 **Requirements:**

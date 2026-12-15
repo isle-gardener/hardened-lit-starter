@@ -42,6 +42,14 @@ flowchart TD
 推送或對 `main` 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
 
 
+## 版本紀錄
+
+各版本差異請見 [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases)。
+
+> [!IMPORTANT]
+> 由本樣板建立的 repo 不會自動更新，也不會主動通知你。要接收新版通知，請到[樣板 repo](https://github.com/isle-gardener/hardened-lit-starter) 選 **Watch > Custom > Releases**。
+
+
 ## 快速開始
 
 **環境需求：**
