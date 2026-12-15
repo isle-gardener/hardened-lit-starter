@@ -11,7 +11,13 @@ const options: BuildOptions = {
 };
 
 if (process.argv.includes('--dev')) {
-  const ctx = await context({ ...options, outfile: dev.bundlePath });
+  const ctx = await context({
+    ...options, 
+    outfile: dev.bundlePath,
+    banner: {
+      js: "new EventSource('/esbuild').addEventListener('change', () => location.reload());"
+    }
+  });
   await ctx.watch();
   await ctx.serve({ servedir: dev.serverDir, host: dev.serverHost, port: dev.serverPort });
 } else {
