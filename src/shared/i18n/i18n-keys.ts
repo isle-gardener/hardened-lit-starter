@@ -7,6 +7,19 @@ export const I18N_KEYS = {
     LOADING: 'ui.loading',
     WELCOME: 'ui.welcome'
   },
+  HOME: {
+    TITLE:                 'home.title',
+    TAGLINE:               'home.tagline',
+    CTA:                   'home.cta',
+    CSP_TITLE:             'home.csp_title',
+    CSP_DESCRIPTION:       'home.csp_description',
+    TT_TITLE:              'home.tt_title',
+    TT_DESCRIPTION:        'home.tt_description',
+    SUPPLY_TITLE:          'home.supply_title',
+    SUPPLY_DESCRIPTION:    'home.supply_description',
+    CONTAINER_TITLE:       'home.container_title',
+    CONTAINER_DESCRIPTION: 'home.container_description'
+  },
   ERRORS: {
     // Common errors (numeric codes as http_<code>). Unmapped errors share UNKNOWN.
     INVALID_ARGUMENT: 'errors.invalid_argument',
