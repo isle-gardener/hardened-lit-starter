@@ -1,13 +1,11 @@
 import { build, context, type BuildOptions } from 'esbuild';
 import { cpSync, rmSync } from 'node:fs';
 import { buildEntry, buildTarget, dev, prod, assets } from './build-config.ts';
-import { buildDefines } from './env.ts';
 
 const options: BuildOptions = {
   entryPoints: [buildEntry],
   bundle: true,
-  target: buildTarget,
-  define: { ...buildDefines }
+  target: buildTarget
 };
 
 if (process.argv.includes('--dev')) {
