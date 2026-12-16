@@ -5,12 +5,12 @@ import { buildEntry, buildTarget, dev, prod, assets } from './build-config.ts';
 const options: BuildOptions = {
   entryPoints: [buildEntry],
   bundle: true,
-  target: buildTarget
+  target: buildTarget,
 };
 
 if (process.argv.includes('--dev')) {
   const ctx = await context({
-    ...options, 
+    ...options,
     outfile: dev.bundlePath,
     banner: {
       js: "new EventSource('/esbuild').addEventListener('change', () => location.reload());"
@@ -22,4 +22,5 @@ if (process.argv.includes('--dev')) {
   rmSync(prod.outDir, { recursive: true, force: true });
   await build({ ...options, minify: true, outfile: prod.bundlePath });
   cpSync(assets.source.html, assets.target.html);
+  cpSync(assets.source.css, assets.target.css);
 }

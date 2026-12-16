@@ -17,6 +17,12 @@ export const prod = {
 } as const;
 
 export const assets = {
-  source: { html: `${publicDir}/index.html` },
-  target: { html: `${distDir}/index.html` }
+  source: {
+    html: `${publicDir}/index.html`,
+    css: `${publicDir}/global.css`,
+  },
+  target: {
+    html: `${distDir}/index.html`,
+    css: `${distDir}/global.css`,
+  },
 } as const;
