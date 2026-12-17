@@ -63,4 +63,9 @@ export default defineConfig(
     files: ['eslint.config.js'],
     extends: [tseslint.configs.disableTypeChecked],
   },
+  // Build-output scan reads paths from the build output directory, never from external input.
+  {
+    files: ['tests/build/**/*.ts'],
+    rules: { 'security/detect-non-literal-fs-filename': 'off' },
+  },
 );
