@@ -1,5 +1,5 @@
 import { I18N_KEYS, type MessageKey } from './i18n-keys.ts';
-import { enUS } from './en-US/index.ts';
+import { en } from './en/index.ts';
 import { zhTW } from './zh-TW/index.ts';
 
 export { I18N_KEYS };
@@ -10,10 +10,10 @@ type Messages = ReadonlyMap<string, string>;
 const toMessages = (catalog: Record<MessageKey, string>): Messages =>
   new Map(Object.entries(catalog));
 
-const defaultMessages = toMessages(enUS);
+const defaultMessages = toMessages(en);
 
 const catalogs = new Map<string, Messages>([
-  ['en-US', defaultMessages],
+  ['en', defaultMessages],
   ['zh-TW', toMessages(zhTW)],
 ]);
 

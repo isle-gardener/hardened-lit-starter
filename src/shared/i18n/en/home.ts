@@ -1,8 +1,8 @@
 import type { I18N_KEYS, KeysOf } from '../i18n-keys.ts';
 
 /**
- * @module en-US/home
- * @description Home page messages (English, United States). Safe to delete with the home page.
+ * @module en/home
+ * @description Home page messages (English). Safe to delete with the home page.
  */
 export const home: Record<KeysOf<typeof I18N_KEYS.HOME>, string> = {
   'home.title':                 'Hardened Lit Starter',
