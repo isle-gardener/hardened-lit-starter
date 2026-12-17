@@ -3,10 +3,10 @@ import { common } from './common.ts';
 import { home } from './home.ts';
 
 /**
- * @module en-US
- * @description English (United States) translation dictionary.
+ * @module en
+ * @description English translation dictionary.
  */
-export const enUS: Record<MessageKey, string> = {
+export const en: Record<MessageKey, string> = {
   ...common,
   ...home
 };
