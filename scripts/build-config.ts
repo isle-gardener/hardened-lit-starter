@@ -22,8 +22,14 @@ export const prod = {
 
 export const locales = ['en', 'zh-TW'] as const;
 type Locale = (typeof locales)[number];
-// A missing locale here is a type error.
-const dictionaries: Record<Locale, Record<MessageKey, string>> = { en, 'zh-TW': zhTW };
+
+// hreflang="x-default" points here until the root URL is decided.
+export const defaultLocale = 'en' satisfies Locale;
+
+const dictionaries = new Map<Locale, Record<MessageKey, string>>([
+  ['en', en],
+  ['zh-TW', zhTW],
+]);
 
 export const assets = {
   source: {
@@ -32,8 +38,8 @@ export const assets = {
   },
   target: {
     css: `${distDir}/global.css`,
-    dir: (locale: string) => `${distDir}/${locale}`,
-    html: (locale: string) => `${distDir}/${locale}/index.html`,
+    dir: (locale: Locale) => `${distDir}/${locale}`,
+    html: (locale: Locale) => `${distDir}/${locale}/index.html`,
   },
 } as const;
 
@@ -49,26 +55,43 @@ const replaceTag = (text: string, pattern: RegExp, replacement: string): string 
   return text.replace(pattern, () => replacement);
 };
 
-const renderPage = (template: string, locale: Locale): string => {
-  const messages = dictionaries[locale];
+// siteUrl comes from getSiteUrl(), which never ends with a slash.
+const pageUrl = (siteUrl: string, locale: Locale): string => `${siteUrl}/${locale}/`;
+
+const alternate = (siteUrl: string, hreflang: string, locale: Locale): string =>
+  `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(pageUrl(siteUrl, locale))}">`;
+
+const seoLinks = (siteUrl: string, locale: Locale): string => {
+  const links = [
+    `<link rel="canonical" href="${escapeHtml(pageUrl(siteUrl, locale))}">`,
+    ...locales.map((l) => alternate(siteUrl, l, l)),
+    alternate(siteUrl, 'x-default', defaultLocale),
+  ];
+  return links.map((link) => `  ${link}\n`).join('');
+};
+
+const renderPage = (template: string, locale: Locale, siteUrl: string): string => {
+  const messages = dictionaries.get(locale);
+  if (!messages) throw new Error(`Missing dictionary for locale: ${locale}`);
   const withPaths = template.replaceAll('="./', '="../');
-  const withLang = replaceTag(withPaths, /lang="en"/, `lang="${locale}"`);
+  // Match the <html> tag only, so hreflang="en" can never be mistaken for it.
+  const withLang = replaceTag(withPaths, /<html lang="en">/, `<html lang="${locale}">`);
   const withTitle = replaceTag(
     withLang,
     /<title>.*?<\/title>/,
     `<title>${escapeHtml(messages[META.TITLE])}</title>`,
   );
-  return replaceTag(
+  const withDescription = replaceTag(
     withTitle,
     /<meta name="description" content=".*?">/,
     `<meta name="description" content="${escapeHtml(messages[META.DESCRIPTION])}">`,
   );
+  return replaceTag(withDescription, /<\/head>/, `${seoLinks(siteUrl, locale)}</head>`);
 };
 
-export const renderPages = (template: string) =>
+export const renderPages = (template: string, siteUrl: string) =>
   locales.map((locale) => ({
     dir: assets.target.dir(locale),
     file: assets.target.html(locale),
-    html: renderPage(template, locale),
-  })
-);
+    html: renderPage(template, locale, siteUrl),
+  }));

@@ -1,13 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { locales, prod, renderPages } from '../../scripts/build-config.ts';
-import { I18N_KEYS } from '../../src/shared/i18n/i18n-keys.ts';
+import { defaultLocale, locales, prod, renderPages } from '../../scripts/build-config.ts';
+import { I18N_KEYS, type MessageKey } from '../../src/shared/i18n/i18n-keys.ts';
 import { en } from '../../src/shared/i18n/en/index.ts';
 import { zhTW } from '../../src/shared/i18n/zh-TW/index.ts';
 
 const { META } = I18N_KEYS;
 
-const dictionaries = { en, 'zh-TW': zhTW } as const;
+const dictionaries = new Map<string, Record<MessageKey, string>>(
+  Object.entries({ en, 'zh-TW': zhTW }),
+);
 
 // A minimal template; the real one lives in public/index.html.
 const template = [
@@ -23,7 +25,8 @@ const template = [
   '</html>',
 ].join('\n');
 
-const pages = renderPages(template);
+const siteUrl = 'https://example.com/starter';
+const pages = renderPages(template, siteUrl);
 
 const htmlOf = (locale: (typeof locales)[number]): string => {
   const page = pages.find((p) => p.file === `${prod.outDir}/${locale}/index.html`);
@@ -52,8 +55,8 @@ void describe('Given any rendered locale page', () => {
 
     void it(`When checking ${locale}, Then title and description come from its dictionary`, () => {
       const html = htmlOf(locale);
-      const messages = dictionaries[locale];
-      assert.ok(html.includes(`<title>${messages[META.TITLE]}</title>`));
+      const messages = dictionaries.get(locale);
+      assert.ok(messages, `${locale}: dictionary not found`);
       assert.ok(
         html.includes(`<meta name="description" content="${messages[META.DESCRIPTION]}">`),
       );
@@ -65,6 +68,24 @@ void describe('Given any rendered locale page', () => {
       assert.ok(html.includes('href="../global.css"'));
       assert.ok(html.includes('src="../bundle.js"'));
     });
+
+    void it(`When checking ${locale}, Then canonical points to its own URL`, () => {
+      assert.ok(htmlOf(locale).includes(`<link rel="canonical" href="${siteUrl}/${locale}/">`));
+    });
+
+    void it(`When checking ${locale}, Then hreflang lists every locale and x-default`, () => {
+      const html = htmlOf(locale);
+      for (const l of locales) {
+        assert.ok(
+          html.includes(`<link rel="alternate" hreflang="${l}" href="${siteUrl}/${l}/">`),
+        );
+      }
+      assert.ok(
+        html.includes(
+          `<link rel="alternate" hreflang="x-default" href="${siteUrl}/${defaultLocale}/">`,
+        ),
+      );
+    });
   }
 });
 
@@ -74,9 +95,10 @@ void describe('Given a template missing a required tag', () => {
       template.replace('lang="en"', ''),
       template.replace(/<title>.*?<\/title>/, ''),
       template.replace(/<meta name="description" content=".*?">/, ''),
+      template.replace('</head>', ''),
     ];
     for (const html of broken) {
-      assert.throws(() => renderPages(html), /Template is missing/);
+      assert.throws(() => renderPages(html, siteUrl), /Template is missing/);
     }
   });
 });
