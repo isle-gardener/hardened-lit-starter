@@ -1,6 +1,9 @@
 import { I18N_KEYS, type KeysOf } from '../i18n-keys.ts';
 
-type CommonKey = KeysOf<typeof I18N_KEYS.UI> | KeysOf<typeof I18N_KEYS.ERRORS>;
+type CommonKey =
+  | KeysOf<typeof I18N_KEYS.UI>
+  | KeysOf<typeof I18N_KEYS.META>
+  | KeysOf<typeof I18N_KEYS.ERRORS>;
 
 /**
  * @module en/common
@@ -12,6 +15,8 @@ export const common: Record<CommonKey, string> = {
   'ui.language_switch':      'Language',
   'ui.languages.en':         'English',
   'ui.languages.zhTW':       '臺灣正體中文',
+  'meta.title':              'Hardened Lit Starter - Build more secure web applications',
+  'meta.description':        'A secure and easy-to-use starting point for your next project.',
   'errors.invalid_argument': 'An invalid argument was provided.',
   'errors.unauthorized':     'Authorization is required to perform this action.',
   'errors.forbidden':        'You do not have the required permission, or this feature is not supported in the current environment.',
