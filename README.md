@@ -33,7 +33,7 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 ```mermaid
 flowchart TD
   N[npm registry] -->|packages| P[pnpm]
-  Dev[Developer] -->|source, APP_LANG| B[esbuild script]
+  Dev[Developer] -->|source, SITE_URL| B[esbuild script]
   P -->|dependencies| B
   B -->|build output| D[dist/]
   D -->|serve| S[Dev server]
@@ -71,12 +71,20 @@ See [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases) f
 6. Run `pnpm dev`, then open http://127.0.0.1:8000
 
 
+## Site URL
+
+Production builds (`pnpm build`) require `SITE_URL`, the public origin of your site, for example `https://example.com`. It is used for the canonical and hreflang links in each page. `pnpm dev` does not need it.
+
+- **Local**: `.env.development.example` already contains a sample value; replace it with your own address before you deploy.
+- **GitHub Actions**: add `SITE_URL` under **Settings > Secrets and variables > Actions > Variables**. Repository variables are not copied when you use this template, so add it to your own repo before the first CI run.
+
+
 ## Commands
 
 | Command          | Description                                        |
 | ---------------- | -------------------------------------------------- |
 | `pnpm dev`       | Build and start the dev server on `127.0.0.1:8000` |
-| `pnpm build`     | Build and output to `dist/`                        |
+| `pnpm build`     | Build and output to `dist/`  (requiresSITE_URL)    |
 | `pnpm typecheck` | Run the TypeScript type check                      |
 | `pnpm lint`      | Run ESLint                                         |
 | `pnpm check`     | Run the type check and ESLint                      |

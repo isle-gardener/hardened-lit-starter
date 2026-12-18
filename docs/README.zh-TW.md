@@ -32,7 +32,7 @@
 ```mermaid
 flowchart TD
   N[npm registry] -->|packages| P[pnpm]
-  Dev[Developer] -->|source, APP_LANG| B[esbuild script]
+  Dev[Developer] -->|source, SITE_URL| B[esbuild script]
   P -->|dependencies| B
   B -->|build output| D[dist/]
   D -->|serve| S[Dev server]
@@ -69,12 +69,20 @@ flowchart TD
 6. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
 
 
+## 網站網址
+
+正式建置 (`pnpm build`) 需要 `SITE_URL`，也就是網站對外的網址，例如 `https://example.com`，用於每個頁面的 `canonical` 與 `hreflang` 連結。`pnpm dev` 不需要。
+
+- **本機**：`.env.development.example` 已有範例值，佈署前請改成你自己的網址。
+- **GitHub Actions**：到 **Settings > Secrets and variables > Actions > Variables** 新增 `SITE_URL`。使用樣板建立 repo 時，repository variable 不會一併複製，請在第一次 CI 執行前先加上。
+
+
 ## 常用指令
 
 | 指令             | 說明                                 |
 | ---------------- | ----------------------------------- |
 | `pnpm dev`       | 建置並啟動開發伺服器 `127.0.0.1:8000` |
-| `pnpm build`     | 建置並輸出至 `dist/`                 |
+| `pnpm build`     | 建置並輸出至 `dist/` (需要SITE_URL)  |
 | `pnpm typecheck` | 執行 TypeScript 型別檢查             |
 | `pnpm lint`      | 執行 ESLint                         |
 | `pnpm check`     | 執行型別檢查與 ESLint                |

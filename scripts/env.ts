@@ -1,6 +1,15 @@
-// Obsolete: language is now set by <html lang>. Kept until SITE_URL replaces it.
-const appLang = process.env['APP_LANG'] ?? 'en-US';
-
-export const buildDefines = {
-  __APP_LANG__: JSON.stringify(appLang)
-} as const;
+/**
+ * Origin where the site is published, used for canonical and hreflang links.
+ * Read lazily so `pnpm dev` works without it; only production builds call this.
+ */
+export function getSiteUrl(): string {
+  const value = process.env['SITE_URL'];
+  if (!value) {
+    throw new Error('SITE_URL is required for production builds. See .env.development.example.');
+  }
+  const url = new URL(value);
+  if (url.protocol !== 'https:') {
+    throw new Error('SITE_URL must start with https://');
+  }
+  return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
+}
