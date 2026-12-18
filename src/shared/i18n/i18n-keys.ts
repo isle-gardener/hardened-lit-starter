@@ -4,8 +4,13 @@
  */
 export const I18N_KEYS = {
   UI: {
-    LOADING: 'ui.loading',
-    WELCOME: 'ui.welcome'
+    LOADING:               'ui.loading',
+    WELCOME:               'ui.welcome',
+    LANGUAGE_SWITCH:       'ui.language_switch',
+    LANGUAGES: {
+      EN:                  'ui.languages.en',
+      zhTW:                'ui.languages.zhTW'
+    }
   },
   HOME: {
     TITLE:                 'home.title',

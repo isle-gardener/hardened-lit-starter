@@ -1,10 +1,15 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { I18N_KEYS, t, type MessageKey } from '../shared/i18n/i18n.ts';
 import { homePageStyles } from './home-page.styles.ts';
 import '../components/feature-card.ts';
 
-const { HOME } = I18N_KEYS;
+const { HOME, UI } = I18N_KEYS;
+
+const languages = [
+  { code: 'en', label: UI.LANGUAGES.EN },
+  { code: 'zh-TW', label: UI.LANGUAGES.zhTW },
+] as const;
 
 const features: { title: MessageKey; description: MessageKey }[] = [
   { title: HOME.CSP_TITLE, description: HOME.CSP_DESCRIPTION },
@@ -20,13 +25,24 @@ export class HomePage extends LitElement {
   override render() {
     return html`
       <main>
-        <h1>${t(I18N_KEYS.HOME.TITLE)}</h1>
-        <p class="tagline">${t(I18N_KEYS.HOME.TAGLINE)}</p>
+        <nav class="lang" aria-label=${t(UI.LANGUAGE_SWITCH)}>
+          ${languages.map(
+            ({ code, label }) => html`<a
+              href="../${code}/"
+              lang=${code}
+              hreflang=${code}
+              aria-current=${code === document.documentElement.lang ? 'page' : nothing}
+              >${t(label)}</a
+            >`,
+          )}
+        </nav>
+        <h1>${t(HOME.TITLE)}</h1>
+        <p class="tagline">${t(HOME.TAGLINE)}</p>
         <a
           class="cta"
           href="https://github.com/isle-gardener/hardened-lit-starter/generate"
           rel="noopener noreferrer"
-          >${t(I18N_KEYS.HOME.CTA)}</a
+          >${t(HOME.CTA)}</a
         >
         <div class="grid">
           ${features.map(
