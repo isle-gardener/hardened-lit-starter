@@ -9,6 +9,9 @@ type CommonKey = KeysOf<typeof I18N_KEYS.UI> | KeysOf<typeof I18N_KEYS.ERRORS>;
 export const common: Record<CommonKey, string> = {
   'ui.loading':              'Loading...',
   'ui.welcome':              'Hello, {displayName}',
+  'ui.language_switch':      'Language',
+  'ui.languages.en':         'English',
+  'ui.languages.zhTW':       '臺灣正體中文',
   'errors.invalid_argument': 'An invalid argument was provided.',
   'errors.unauthorized':     'Authorization is required to perform this action.',
   'errors.forbidden':        'You do not have the required permission, or this feature is not supported in the current environment.',
