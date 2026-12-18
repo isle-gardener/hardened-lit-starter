@@ -14,6 +14,8 @@
 - When 檢查各語系頁面的 lang，Then 等於語系代碼
 - When 檢查各語系頁面的標題與說明，Then 取自該語系字典
 - When 檢查各語系頁面的資源路徑，Then 相對路徑往上一層
+- When 檢查各語系頁面的 canonical，Then 指向自己的完整網址
+- When 檢查各語系頁面的 hreflang，Then 列出所有語系與 x-default
 
 ## Given a template missing a required tag
 缺少必要標籤的樣板

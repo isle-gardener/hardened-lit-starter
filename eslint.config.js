@@ -68,4 +68,9 @@ export default defineConfig(
     files: ['tests/build/**/*.ts'],
     rules: { 'security/detect-non-literal-fs-filename': 'off' },
   },
+  // Build scripts read and write paths from build-config constants, never from external input.
+  {
+    files: ['scripts/**/*.ts'],
+    rules: { 'security/detect-non-literal-fs-filename': 'off' },
+  },
 );
