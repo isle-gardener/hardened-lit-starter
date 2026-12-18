@@ -12,6 +12,10 @@ export const I18N_KEYS = {
       zhTW:                'ui.languages.zhTW'
     }
   },
+  META: {
+    TITLE:                 'meta.title',
+    DESCRIPTION:           'meta.description'
+  },
   HOME: {
     TITLE:                 'home.title',
     TAGLINE:               'home.tagline',
