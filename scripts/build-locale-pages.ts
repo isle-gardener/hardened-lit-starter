@@ -1,15 +1,10 @@
-import { SYS_KEYS, type MessageKey } from '../src/shared/system-messages/keys.ts';
-import { en } from '../src/shared/system-messages/en/index.ts';
-import { zhTW } from '../src/shared/system-messages/zh-TW/index.ts';
+import { SYS_KEYS } from '../src/shared/system-messages/keys.ts';
+import { catalogs } from '../src/shared/system-messages/catalogs.ts';
 import { locales, defaultLocale, type Locale } from '../src/shared/locales/language-options.ts';
 import { escapeHtml, replaceTag, canonicalLink } from './page-meta.ts';
 
 const { META } = SYS_KEYS;
 
-const dictionaries = new Map<Locale, Record<MessageKey, string>>([
-  ['en', en],
-  ['zh-TW', zhTW],
-]);
 
 // siteUrl comes from getSiteUrl(), which never ends with a slash.
 const pageUrl = (siteUrl: string, locale: Locale): string => `${siteUrl}/${locale}/`;
@@ -27,7 +22,7 @@ const seoLinks = (siteUrl: string, locale: Locale): string => {
 };
 
 const renderPage = (template: string, locale: Locale, siteUrl: string): string => {
-  const messages = dictionaries.get(locale);
+  const messages = catalogs.get(locale);
   if (!messages) throw new Error(`Missing dictionary for locale: ${locale}`);
   const withPaths = template.replaceAll('="./', '="../');
   // Match the <html> tag only, so hreflang="en" can never be mistaken for it.

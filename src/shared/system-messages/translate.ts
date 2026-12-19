@@ -1,8 +1,8 @@
 import { SYS_KEYS, type MessageKey } from './keys.ts';
-import { en } from './en/index.ts';
-import { zhTW } from './zh-TW/index.ts';
+import { defaultLocale } from '../locales/language-options.ts';
+import { catalogs } from './catalogs.ts';
 
-export { SYS_KEYS };
+export { SYS_KEYS as SYS_KEYS };
 export type { MessageKey };
 
 type Messages = ReadonlyMap<string, string>;
@@ -10,17 +10,18 @@ type Messages = ReadonlyMap<string, string>;
 const toMessages = (catalog: Record<MessageKey, string>): Messages =>
   new Map(Object.entries(catalog));
 
-const defaultMessages = toMessages(en);
+const messagesByLocale = new Map<string, Messages>(
+  [...catalogs].map(([locale, catalog]): [string, Messages] => [locale, toMessages(catalog)]),
+);
 
-const catalogs = new Map<string, Messages>([
-  ['en', defaultMessages],
-  ['zh-TW', toMessages(zhTW)],
-]);
+const fallback = messagesByLocale.get(defaultLocale);
+if (!fallback) throw new Error(`Missing messages for default locale: ${defaultLocale}`);
+const defaultMessages: Messages = fallback;
 
 let messages = defaultMessages;
 
 export function setLang(lang: string): void {
-  messages = catalogs.get(lang) ?? defaultMessages;
+  messages = messagesByLocale.get(lang) ?? defaultMessages;
 }
 
 export function t(key: MessageKey, params: Record<string, string> = {}): string {
