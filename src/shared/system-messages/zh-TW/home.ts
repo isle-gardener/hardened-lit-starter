@@ -1,10 +1,10 @@
-import type { I18N_KEYS, KeysOf } from '../i18n-keys.ts';
+import type { SYS_KEYS, KeysOf } from '../keys.ts';
 
 /**
  * @module zh-TW/home
  * @description Home page messages (Traditional Chinese, Taiwan). Safe to delete with the home page.
  */
-export const home: Record<KeysOf<typeof I18N_KEYS.HOME>, string> = {
+export const home: Record<KeysOf<typeof SYS_KEYS.HOME>, string> = {
   'home.title':                 '打造更安全的網頁應用程式',
   'home.tagline':               '為你的下一個專案提供安全且易於使用的起點。',
   'home.cta':                   '使用此範本',

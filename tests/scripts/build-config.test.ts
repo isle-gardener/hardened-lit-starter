@@ -1,12 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prod, renderPages } from '../../scripts/build-config.ts';
-import { defaultLocale, locales } from '../../src/shared/locale/config.ts';
-import { I18N_KEYS, type MessageKey } from '../../src/shared/i18n/i18n-keys.ts';
-import { en } from '../../src/shared/i18n/en/index.ts';
-import { zhTW } from '../../src/shared/i18n/zh-TW/index.ts';
+import { defaultLocale, locales } from '../../src/shared/locales/language-options.ts';
+import { SYS_KEYS, type MessageKey } from '../../src/shared/system-messages/keys.ts';
+import { en } from '../../src/shared/system-messages/en/index.ts';
+import { zhTW } from '../../src/shared/system-messages/zh-TW/index.ts';
 
-const { META } = I18N_KEYS;
+const { META } = SYS_KEYS;
 
 const dictionaries = new Map<string, Record<MessageKey, string>>(
   Object.entries({ en, 'zh-TW': zhTW }),

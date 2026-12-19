@@ -1,8 +1,8 @@
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { setLang, t } from '../../../src/shared/i18n/i18n.ts';
-import { en } from '../../../src/shared/i18n/en/index.ts';
-import { zhTW } from '../../../src/shared/i18n/zh-TW/index.ts';
+import { setLang, t } from '../../../src/shared/system-messages/translate.ts';
+import { en } from '../../../src/shared/system-messages/en/index.ts';
+import { zhTW } from '../../../src/shared/system-messages/zh-TW/index.ts';
 
 // t() relies on module-level state, so restore it after every case.
 void afterEach(() => setLang('en'));

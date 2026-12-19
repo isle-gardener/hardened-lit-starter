@@ -1,10 +1,10 @@
-import { I18N_KEYS, type MessageKey } from '../src/shared/i18n/i18n-keys.ts';
-import { en } from '../src/shared/i18n/en/index.ts';
-import { zhTW } from '../src/shared/i18n/zh-TW/index.ts';
-import { locales, defaultLocale, type Locale } from '../src/shared/locale/config.ts';
-import { escapeHtml, replaceTag, canonicalLink } from './html-template.ts';
+import { SYS_KEYS, type MessageKey } from '../src/shared/system-messages/keys.ts';
+import { en } from '../src/shared/system-messages/en/index.ts';
+import { zhTW } from '../src/shared/system-messages/zh-TW/index.ts';
+import { locales, defaultLocale, type Locale } from '../src/shared/locales/language-options.ts';
+import { escapeHtml, replaceTag, canonicalLink } from './page-meta.ts';
 
-const { META } = I18N_KEYS;
+const { META } = SYS_KEYS;
 
 const dictionaries = new Map<Locale, Record<MessageKey, string>>([
   ['en', en],

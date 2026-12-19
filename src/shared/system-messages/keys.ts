@@ -1,16 +1,12 @@
 /**
- * i18n key constants.
+ * system-messages key constants.
  * Single source of truth for message keys; locale dictionaries are type-checked against it.
  */
-export const I18N_KEYS = {
+export const SYS_KEYS = {
   UI: {
     LOADING:               'ui.loading',
     WELCOME:               'ui.welcome',
-    LANGUAGE_SWITCH:       'ui.language_switch',
-    LANGUAGES: {
-      EN:                  'ui.languages.en',
-      zhTW:                'ui.languages.zhTW'
-    }
+    LANGUAGE_SWITCH:       'ui.language_switch'
   },
   META: {
     TITLE:                 'meta.title',
@@ -49,5 +45,5 @@ export const I18N_KEYS = {
 
 type ValueOf<T> = T extends string ? T : { [K in keyof T]: ValueOf<T[K]> }[keyof T];
 
-export type MessageKey = ValueOf<typeof I18N_KEYS>;
+export type MessageKey = ValueOf<typeof SYS_KEYS>;
 export type KeysOf<T> = ValueOf<T>;

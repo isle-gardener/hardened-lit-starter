@@ -1,6 +1,6 @@
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { getSiteUrl } from '../../scripts/env.ts';
+import { getSiteUrl } from '../../scripts/site.env.ts';
 
 const original = process.env['SITE_URL'];
 

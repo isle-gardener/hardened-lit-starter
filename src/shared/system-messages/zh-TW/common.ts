@@ -1,9 +1,9 @@
-import type { I18N_KEYS, KeysOf } from '../i18n-keys.ts';
+import type { SYS_KEYS, KeysOf } from '../keys.ts';
 
 type CommonKey =
-  | KeysOf<typeof I18N_KEYS.UI>
-  | KeysOf<typeof I18N_KEYS.META>
-  | KeysOf<typeof I18N_KEYS.ERRORS>;
+  | KeysOf<typeof SYS_KEYS.UI>
+  | KeysOf<typeof SYS_KEYS.META>
+  | KeysOf<typeof SYS_KEYS.ERRORS>;
 
 /**
  * @module zh-TW/common
@@ -13,8 +13,6 @@ export const common: Record<CommonKey, string> = {
   'ui.loading':              '載入中…',
   'ui.welcome':              '哈囉，{displayName}',
   'ui.language_switch':      '語言',
-  'ui.languages.en':         'English',
-  'ui.languages.zhTW':       '臺灣正體中文',
   'meta.title':              'Hardened Lit Starter - 打造更安全的網頁應用程式',
   'meta.description':        '為你的下一個專案提供安全且易於使用的起點。',
   'errors.invalid_argument': '提供的參數無效',

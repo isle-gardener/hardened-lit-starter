@@ -1,11 +1,11 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { I18N_KEYS, t, type MessageKey } from '../shared/i18n/i18n.ts';
-import { languageOptions } from '../shared/locale/language-options.ts';
+import { SYS_KEYS, t, type MessageKey } from '../shared/system-messages/translate.ts';
+import { languageOptions } from '../shared/locales/language-options.ts';
 import { homePageStyles } from './home-page.styles.ts';
 import '../components/feature-card.ts';
 
-const { HOME, UI } = I18N_KEYS;
+const { HOME, UI } = SYS_KEYS;
 
 const features: { title: MessageKey; description: MessageKey }[] = [
   { title: HOME.CSP_TITLE, description: HOME.CSP_DESCRIPTION },

@@ -1,6 +1,6 @@
-# i18n 行為規格
+# system-messages 行為規格
 
-對應測試：`tests/shared/i18n/i18n.test.ts`。改測試名稱時，請同步更新本檔。
+對應測試：`tests/shared/system-messages/translate.test.ts`。改測試名稱時，請同步更新本檔。
 
 ## Given any supported locale
 任一支援語系
