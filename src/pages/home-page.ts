@@ -1,7 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { SYS_KEYS, t, type MessageKey } from '../shared/system-messages/translate.ts';
-import { languageOptions } from '../shared/locales/language-options.ts';
+import { SYS_KEYS, languageOptions, t, type MessageKey } from '../shared/locales/index.ts';
 import { homePageStyles } from './home-page.styles.ts';
 import '../components/feature-card.ts';
 

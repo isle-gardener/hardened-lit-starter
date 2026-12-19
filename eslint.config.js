@@ -4,6 +4,12 @@ import lit from 'eslint-plugin-lit';
 import security from 'eslint-plugin-security';
 import tseslint from 'typescript-eslint';
 
+const unsafeLitImports = [
+  { name: 'lit/directives/unsafe-html.js', message: 'Do not use unsafeHTML; it bypasses Lit escaping. Bind values in templates instead.' },
+  { name: 'lit/directives/unsafe-svg.js', message: 'Do not use unsafeSVG; it bypasses Lit escaping. Bind values in templates instead.' },
+  { name: 'lit/static-html.js', message: 'Do not use unsafeStatic; it injects raw strings into templates. Use regular template bindings.' },
+];
+
 export default defineConfig(
   {
     ignores: ['dist/**', 'public/bundle.js*'],
@@ -37,16 +43,7 @@ export default defineConfig(
         { object: 'document', property: 'write', message: 'Do not use document.write; render through Lit templates instead.' },
         { object: 'document', property: 'writeln', message: 'Do not use document.writeln; render through Lit templates instead.' },
       ],
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [
-            { name: 'lit/directives/unsafe-html.js', message: 'Do not use unsafeHTML; it bypasses Lit escaping. Bind values in templates instead.' },
-            { name: 'lit/directives/unsafe-svg.js', message: 'Do not use unsafeSVG; it bypasses Lit escaping. Bind values in templates instead.' },
-            { name: 'lit/static-html.js', message: 'Do not use unsafeStatic; it injects raw strings into templates. Use regular template bindings.' },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { paths: unsafeLitImports }],
       '@typescript-eslint/ban-ts-comment': [
         'error',
         {
@@ -57,6 +54,29 @@ export default defineConfig(
         },
       ],
       '@typescript-eslint/no-unsafe-type-assertion': 'error',
+    },
+  },
+  // Outside the multilingual module, reach messages and locales only through src/shared/locales/index.ts.
+  {
+    files: ['src/**/*.ts', 'scripts/**/*.ts'],
+    ignores: [
+      'src/shared/system-messages/**',
+      'src/shared/locales/index.ts',
+      'scripts/build-locale-pages.ts',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: unsafeLitImports,
+          patterns: [
+            {
+              group: ['**/system-messages/**', '**/locales/language-options.ts'],
+              message: 'Import from src/shared/locales/index.ts instead.',
+            },
+          ],
+        },
+      ],
     },
   },
   {
