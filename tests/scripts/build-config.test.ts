@@ -58,6 +58,7 @@ void describe('Given any rendered locale page', () => {
       const html = htmlOf(locale);
       const messages = dictionaries.get(locale);
       assert.ok(messages, `${locale}: dictionary not found`);
+      assert.ok(html.includes(`<title>${messages[META.TITLE]}</title>`));
       assert.ok(
         html.includes(`<meta name="description" content="${messages[META.DESCRIPTION]}">`),
       );
