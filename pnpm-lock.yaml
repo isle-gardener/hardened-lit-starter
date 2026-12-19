@@ -205,8 +205,8 @@ importers:
         specifier: 10.16.0
         version: 10.16.0
       eslint-plugin-lit:
-        specifier: 2.3.1
-        version: 2.3.1(eslint@10.16.0)
+        specifier: 2.4.0
+        version: 2.4.0(eslint@10.16.0)
       eslint-plugin-security:
         specifier: 4.2.1
         version: 4.2.1
@@ -597,8 +597,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-plugin-lit@2.3.1:
-    resolution: {integrity: sha512-wAqDOOWQzUoY5uK124ZR+h7Snx0+KdZd3Knv6133gRHEcu03jbqnouK4GBwVl6PkGOkNy40zSchOp9VbBh4yHg==}
+  eslint-plugin-lit@2.4.0:
+    resolution: {integrity: sha512-al1Yq6UxqMsioD6FCfM+3tZT+6NYqya+cPKO3yENmtejCWBvTGgU55BPcmHLBCcXjOYCUM5BIC0OjnZuSLRqUA==}
     engines: {node: '>= 18'}
     peerDependencies:
       eslint: '>= 8'
@@ -1203,7 +1203,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-lit@2.3.1(eslint@10.16.0):
+  eslint-plugin-lit@2.4.0(eslint@10.16.0):
     dependencies:
       eslint: 10.16.0
       parse5: 8.1.1
