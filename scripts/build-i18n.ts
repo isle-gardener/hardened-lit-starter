@@ -1,7 +1,7 @@
 import { I18N_KEYS, type MessageKey } from '../src/shared/i18n/i18n-keys.ts';
 import { en } from '../src/shared/i18n/en/index.ts';
 import { zhTW } from '../src/shared/i18n/zh-TW/index.ts';
-import { locales, defaultLocale, type Locale } from '../src/shared/i18n/config.ts';
+import { locales, defaultLocale, type Locale } from '../src/shared/locale/config.ts';
 import { escapeHtml, replaceTag, canonicalLink } from './html-template.ts';
 
 const { META } = I18N_KEYS;
