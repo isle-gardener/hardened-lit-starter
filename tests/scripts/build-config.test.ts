@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultLocale, locales, prod, renderPages } from '../../scripts/build-config.ts';
+import { prod, renderPages } from '../../scripts/build-config.ts';
+import { defaultLocale, locales } from '../../src/shared/i18n/config.ts';
 import { I18N_KEYS, type MessageKey } from '../../src/shared/i18n/i18n-keys.ts';
 import { en } from '../../src/shared/i18n/en/index.ts';
 import { zhTW } from '../../src/shared/i18n/zh-TW/index.ts';
