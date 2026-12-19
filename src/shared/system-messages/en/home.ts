@@ -1,10 +1,10 @@
-import type { I18N_KEYS, KeysOf } from '../i18n-keys.ts';
+import type { SYS_KEYS, KeysOf } from '../keys.ts';
 
 /**
  * @module en/home
  * @description Home page messages (English). Safe to delete with the home page.
  */
-export const home: Record<KeysOf<typeof I18N_KEYS.HOME>, string> = {
+export const home: Record<KeysOf<typeof SYS_KEYS.HOME>, string> = {
   'home.title':                 'Hardened Lit Starter',
   'home.tagline':               'Security-first Lit + TypeScript starter. Clone and start coding.',
   'home.cta':                   'Use this template',

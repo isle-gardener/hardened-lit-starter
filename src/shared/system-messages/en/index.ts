@@ -1,4 +1,4 @@
-import type { MessageKey } from '../i18n-keys.ts';
+import type { MessageKey } from '../keys.ts';
 import { common } from './common.ts';
 import { home } from './home.ts';
 

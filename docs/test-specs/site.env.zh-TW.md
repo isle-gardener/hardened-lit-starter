@@ -1,6 +1,6 @@
 # env 行為規格
 
-對應測試：`tests/scripts/env.test.ts`。改測試名稱時，請同步更新本檔。
+對應測試：`tests/scripts/site.env.test.ts`。改測試名稱時，請同步更新本檔。
 
 ## Given SITE_URL is not set
 未設定 SITE_URL

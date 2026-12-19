@@ -1,7 +1,7 @@
 import { build, context, type BuildOptions } from 'esbuild';
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { buildEntry, buildTarget, dev, prod, assets, renderPages } from './build-config.ts';
-import { getSiteUrl } from './env.ts';
+import { getSiteUrl } from './site.env.ts';
 
 const options: BuildOptions = {
   entryPoints: [buildEntry],

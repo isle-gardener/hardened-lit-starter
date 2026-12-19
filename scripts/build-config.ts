@@ -1,4 +1,4 @@
-import { renderPages as renderLocalizedPages } from './build-i18n.ts';
+import { renderPages as renderLocalizedPages } from './build-locale-pages.ts';
 
 const publicDir = 'public';
 const distDir = 'dist';

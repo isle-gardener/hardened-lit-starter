@@ -1,8 +1,8 @@
-import { I18N_KEYS, type MessageKey } from './i18n-keys.ts';
+import { SYS_KEYS, type MessageKey } from './keys.ts';
 import { en } from './en/index.ts';
 import { zhTW } from './zh-TW/index.ts';
 
-export { I18N_KEYS };
+export { SYS_KEYS };
 export type { MessageKey };
 
 type Messages = ReadonlyMap<string, string>;
