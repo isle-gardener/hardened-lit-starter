@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prod, renderPages } from '../../scripts/build-config.ts';
-import { defaultLocale, locales } from '../../src/shared/locales/language-options.ts';
+import { defaultLocale, locales } from '../../src/shared/system-messages/supported-locales.ts';
 import { SYS_KEYS, type MessageKey } from '../../src/shared/system-messages/keys.ts';
 import { en } from '../../src/shared/system-messages/en/index.ts';
 import { zhTW } from '../../src/shared/system-messages/zh-TW/index.ts';

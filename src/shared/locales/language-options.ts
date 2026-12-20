@@ -1,8 +1,4 @@
-export const locales = ['en', 'zh-TW'] as const;
-export type Locale = (typeof locales)[number];
-
-// hreflang="x-default" points here until the root URL is decided.
-export const defaultLocale = 'en' satisfies Locale;
+import type { Locale } from '../system-messages/supported-locales.ts';
 
 const names: Record<Locale, string> = {
   'en': 'English',

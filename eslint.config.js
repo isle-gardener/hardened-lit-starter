@@ -61,7 +61,7 @@ export default defineConfig(
     files: ['src/**/*.ts', 'scripts/**/*.ts'],
     ignores: [
       'src/shared/system-messages/**',
-      'src/shared/locales/index.ts',
+      'src/shared/locales/**',
       'scripts/build-locale-pages.ts',
     ],
     rules: {
