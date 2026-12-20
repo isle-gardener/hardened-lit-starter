@@ -56,7 +56,7 @@ export default defineConfig(
       '@typescript-eslint/no-unsafe-type-assertion': 'error',
     },
   },
-  // Outside the multilingual module, reach messages and locales only through src/shared/locales/index.ts.
+  // Outside each module, import only through its entry point.
   {
     files: ['src/**/*.ts', 'scripts/**/*.ts'],
     ignores: [
@@ -71,7 +71,11 @@ export default defineConfig(
           paths: unsafeLitImports,
           patterns: [
             {
-              group: ['**/system-messages/**', '**/locales/language-options.ts'],
+              group: ['**/system-messages/**', '!**/system-messages/index.ts'],
+              message: 'Import from src/shared/system-messages/index.ts instead.',
+            },
+            {
+              group: ['**/locales/**', '!**/locales/index.ts'],
               message: 'Import from src/shared/locales/index.ts instead.',
             },
           ],

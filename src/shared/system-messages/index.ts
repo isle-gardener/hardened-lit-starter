@@ -1,0 +1,1 @@
+export { SYS_KEYS, setLang, t, type MessageKey } from './translate.ts';
