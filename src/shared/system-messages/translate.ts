@@ -1,5 +1,5 @@
 import { SYS_KEYS, type MessageKey } from './keys.ts';
-import { defaultLocale } from '../locales/language-options.ts';
+import { defaultLocale } from './supported-locales.ts';
 import { catalogs } from './catalogs.ts';
 
 export { SYS_KEYS as SYS_KEYS };

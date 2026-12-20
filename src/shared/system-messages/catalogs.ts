@@ -1,5 +1,4 @@
-// src/shared/system-messages/catalogs.ts
-import type { Locale } from '../locales/language-options.ts';
+import type { Locale } from './supported-locales.ts';
 import type { MessageKey } from './keys.ts';
 import { en } from './en/index.ts';
 import { zhTW } from './zh-TW/index.ts';

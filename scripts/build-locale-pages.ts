@@ -1,6 +1,6 @@
 import { SYS_KEYS } from '../src/shared/system-messages/keys.ts';
 import { catalogs } from '../src/shared/system-messages/catalogs.ts';
-import { locales, defaultLocale, type Locale } from '../src/shared/locales/language-options.ts';
+import { locales, defaultLocale, type Locale } from '../src/shared/system-messages/supported-locales.ts';
 import { escapeHtml, replaceTag, canonicalLink } from './page-meta.ts';
 
 const { META } = SYS_KEYS;
