@@ -5,13 +5,13 @@
 ## Given any supported locale
 任一支援語系
 
-- When 比對兩份字典，Then key 完全一致
+- When 比對各語系字典與預設語系字典，Then key 完全一致
 - When 檢查各語系字典，Then 每則訊息都是非空字串
 
 ## Given the current locale is zh-TW
 目前語系是 zh-TW
 
-- When 切換到不支援的 fr-FR，Then 整份字典退回 en（測試抽 ui.loading 一則驗證）
+- When 切換到不支援的 fr-FR，Then 整份字典退回預設語系（en），測試抽 ui.loading 一則驗證
 
 ## Given a message with a {displayName} placeholder
 訊息含 {displayName} 佔位符

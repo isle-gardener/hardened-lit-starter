@@ -1,28 +1,33 @@
 import { afterEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLang, t } from '../../../src/shared/system-messages/translate.ts';
+import { catalogs } from '../../../src/shared/system-messages/catalogs.ts';
+import { locales } from '../../../src/shared/system-messages/supported-locales.ts';
 import { en } from '../../../src/shared/system-messages/en/index.ts';
-import { zhTW } from '../../../src/shared/system-messages/zh-TW/index.ts';
 
 // t() relies on module-level state, so restore it after every case.
 void afterEach(() => setLang('en'));
 
 void describe('Given any supported locale', () => {
-  void it('When comparing both dictionaries, Then their keys are identical', () => {
-    assert.deepEqual(Object.keys(zhTW).sort(), Object.keys(en).sort());
-  });
+  for (const locale of locales) {
+    const catalog = catalogs.get(locale);
 
-  for (const [lang, catalog] of Object.entries({ 'en': en, 'zh-TW': zhTW })) {
-    void it(`When checking ${lang}, Then every message is a non-empty string`, () => {
+    void it(`When checking ${locale}, Then its keys match the default dictionary`, () => {
+      assert.ok(catalog, `${locale}: catalog not registered`);
+      assert.deepEqual(Object.keys(catalog).sort(), Object.keys(en).sort());
+    });
+
+    void it(`When checking ${locale}, Then every message is a non-empty string`, () => {
+      assert.ok(catalog, `${locale}: catalog not registered`);
       for (const [key, text] of Object.entries(catalog)) {
-        assert.ok(text.trim().length > 0, `${lang}: ${key} is empty`);
+        assert.ok(text.trim().length > 0, `${locale}: ${key} is empty`);
       }
     });
   }
 });
 
 void describe('Given the current locale is zh-TW', () => {
-  void it('When switching to unsupported fr-FR, Then it falls back to en-US', () => {
+  void it('When switching to unsupported fr-FR, Then it falls back to the default locale', () => {
     setLang('zh-TW');
     setLang('fr-FR');
     assert.equal(t('ui.loading'), en['ui.loading']);
