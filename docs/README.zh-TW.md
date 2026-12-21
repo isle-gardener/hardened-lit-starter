@@ -12,11 +12,14 @@
 
 由 AI Agent 自動寫程式，不代表要承擔供應鏈投毒、DOM XSS 漏洞或終端機失控的風險。本樣板採用精簡、零冗餘相依的 **Lit 3 + TypeScript + esbuild** 技術架構，並透過四道安全柵欄防護：
 
+
+## 安全柵欄
+
 | 安全柵欄 | 防護目標 | 運作機制 |
 | :--- | :--- | :--- |
 | **1. 沙箱隔離** | 無 root 容器隔離 | Non-root 使用者、`--cap-drop=ALL`、`no-new-privileges`、基礎映像檔鎖定 SHA256 雜湊值（支援 Docker 與 Podman）。 |
-| **2. 供應鏈防護** | 零時差惡意套件防禦 | 正式環境僅含單一官方相依套件（`lit`）、精確版本鎖定、新套件發布 7 天冷卻期、禁止信任度降級（`no-downgrade`）。 |
-| **3. 正式環境與靜態檢查** | DOM XSS 免疫 | 嚴格 CSP（`default-src 'none'`）、強制 Trusted Types（僅白名單放行 `lit-html`）、禁止行內規則覆寫（`noInlineConfig`）。 |
+| **2. 供應鏈防護** | 零時差惡意套件防護 | 執行期僅含單一官方相依套件（`lit`）、精確版本鎖定、新套件發布 7 天冷卻期、禁止信任度降級（`no-downgrade`）。 |
+| **3. 執行期與靜態檢查** | DOM XSS 防護 | 嚴格 CSP（`default-src 'none'`）、強制 Trusted Types（僅白名單放行 `lit-html`）、禁止行內規則覆寫（`noInlineConfig`）。 |
 | **4. AI 治理規範** | Agent 權限控管 | `AGENTS.md` 防止提示詞注入、高風險操作須經維護者同意，以及針對 `dist/` 建置產物的自動化金鑰洩漏掃描。 |
 
 

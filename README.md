@@ -13,12 +13,15 @@ A zero-trust, sandboxed starter built with [Lit](https://lit.dev/) and TypeScrip
 
 Letting AI agents write code shouldn't mean risking supply-chain poisoning, DOM XSS, or runaway shell commands. This template wraps a minimal, zero-glue **Lit 3 + TypeScript + esbuild** stack inside four layers of guardrails:
 
+
+## Security Guardrails
+
 | Guardrail | Protection | Mechanism |
 | :--- | :--- | :--- |
-| **1. Sandbox** | Rootless container isolation | Non-root user, `--cap-drop=ALL`, `no-new-privileges`, SHA256-pinned base image (Docker & Podman). |
-| **2. Supply Chain** | Zero-day package defense | Single runtime dependency (`lit`), exact versions, 7-day release cooldown, `no-downgrade` trust policy. |
+| **1. Sandbox** | Rootless isolation | Non-root user, `--cap-drop=ALL`, `no-new-privileges`, SHA256-pinned base image (Docker & Podman). |
+| **2. Supply Chain** | Package defense | Single runtime dependency (`lit`), exact versions, 7-day release cooldown, `no-downgrade` trust policy. |
 | **3. Runtime & Lint** | DOM XSS immunity | Strict CSP (`default-src 'none'`), Trusted Types (`lit-html` only), zero `eslint-disable` (`noInlineConfig`). |
-| **4. AI Governance** | Agent privilege control | `AGENTS.md` prompt-injection defenses, maintainer approval for high-risk actions, and automated secret scanning on `dist/`. |
+| **4. AI Governance** | Agent control | `AGENTS.md` prompt-injection defenses, maintainer approval for high-risk actions, `dist/` secret scanning. |
 
 
 ## AI Agent Entry Point
