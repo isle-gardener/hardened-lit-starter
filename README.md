@@ -2,7 +2,7 @@
 
 🌐 **English** | [臺灣正體中文](docs/README.zh-TW.md)
 
-A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScript
+A zero-trust, sandboxed starter built with [Lit](https://lit.dev/) and TypeScript — providing deterministic guardrails for AI-assisted frontend development.
 
 [![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
@@ -11,37 +11,19 @@ A minimal, security-first starter built with [Lit](https://lit.dev/) and TypeScr
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
 
-## Features
+Letting AI agents write code shouldn't mean risking supply-chain poisoning, DOM XSS, or runaway shell commands. This template wraps a minimal, zero-glue **Lit 3 + TypeScript + esbuild** stack inside four layers of guardrails:
 
-- **Tech stack**:
-    - Lit 3 + TypeScript (strict mode), bundled with esbuild
-- **Package security**:
-    - Third-party packages are kept to a minimum
-    - Dependencies pinned to exact versions; packages must be at least 7 days old to install
-    - Fetched from the npm registry with pnpm; CI does not allow changes to `pnpm-lock.yaml`
-    - Install scripts disabled, except for esbuild
-    - Updates and vulnerabilities tracked with Dependabot and `pnpm audit`
-- **Content security**:
-    - Strict Content Security Policy (CSP) to block unauthorized inline scripts
-    - Trusted Types enforced to block XSS from raw HTML string injection
-- **Code quality**: ESLint with type-aware, `security`, and `lit` rules
-- **Dev environment**: Runs as non-root with all Linux capabilities dropped; processes cannot gain higher privileges at runtime
+| Guardrail | Protection | Mechanism |
+| :--- | :--- | :--- |
+| **1. Sandbox** | Rootless container isolation | Non-root user, `--cap-drop=ALL`, `no-new-privileges`, SHA256-pinned base image (Docker & Podman). |
+| **2. Supply Chain** | Zero-day package defense | Single runtime dependency (`lit`), exact versions, 7-day release cooldown, `no-downgrade` trust policy. |
+| **3. Runtime & Lint** | DOM XSS immunity | Strict CSP (`default-src 'none'`), Trusted Types (`lit-html` only), zero `eslint-disable` (`noInlineConfig`). |
+| **4. AI Governance** | Agent privilege control | `AGENTS.md` prompt-injection defenses, maintainer approval for high-risk actions, and automated secret scanning on `dist/`. |
 
 
-## How It Works
+## AI Agent Entry Point
 
-```mermaid
-flowchart TD
-  N[npm registry] -->|packages| P[pnpm]
-  Dev[Developer] -->|source, SITE_URL| B[esbuild script]
-  P -->|dependencies| B
-  B -->|build output| D[dist/]
-  D -->|serve| S[Dev server]
-  U[User] -->|open page| Br[Browser: Lit app]
-  S -->|HTML, JS, CSP| Br
-```
-GitHub Actions runs checks, tests, and the build on pushes and
-pull requests to `main`.
+Start with [AGENTS.md](AGENTS.md) for collaboration rules, then consult [Guardrails](docs/guides/guardrails.md) and [Architecture](docs/guides/architecture.md) before changing code.
 
 
 ## Releases
@@ -68,15 +50,18 @@ See [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases) f
 3. Run **Reopen in Container** to reopen the project in the container
 4. Dependencies install automatically; please wait
 5. Copy `.env.development.example` to `.env.development`
-6. Run `pnpm dev`, then open http://127.0.0.1:8000
+6. Set `SITE_URL` before running `pnpm build` — not needed for `pnpm dev` (see [Architecture](docs/guides/architecture.md#site-url) for GitHub Actions)
+7. Run `pnpm dev`, then open http://127.0.0.1:8000
 
 
-## Site URL
+**Quick setup inside the container (for terminal / AI agents):**
 
-Production builds (`pnpm build`) require `SITE_URL`, the public origin of your site, for example `https://example.com`. It is used for the canonical and hreflang links in each page. `pnpm dev` does not need it.
-
-- **Local**: `.env.development.example` already contains a sample value; replace it with your own address before you deploy.
-- **GitHub Actions**: add `SITE_URL` under **Settings > Secrets and variables > Actions > Variables**. Repository variables are not copied when you use this template, so add it to your own repo before the first CI run.
+```bash
+pnpm install --frozen-lockfile
+cp .env.development.example .env.development
+# Update SITE_URL in .env.development before running pnpm build
+pnpm dev
+```
 
 
 ## Commands
@@ -84,7 +69,7 @@ Production builds (`pnpm build`) require `SITE_URL`, the public origin of your s
 | Command          | Description                                        |
 | ---------------- | -------------------------------------------------- |
 | `pnpm dev`       | Build and start the dev server on `127.0.0.1:8000` |
-| `pnpm build`     | Build and output to `dist/`  (requiresSITE_URL)    |
+| `pnpm build`     | Build and output to `dist/`  (requires `SITE_URL`)    |
 | `pnpm typecheck` | Run the TypeScript type check                      |
 | `pnpm lint`      | Run ESLint                                         |
 | `pnpm check`     | Run the type check and ESLint                      |

@@ -2,7 +2,7 @@
 
 🌐 [English](../README.md) | **臺灣正體中文**
 
-以 [Lit](https://lit.dev/) 與 TypeScript 建立的最小化樣板，採用安全性優先的設計
+以 [Lit](https://lit.dev/) 與 TypeScript 建立的零信任安全隔離樣板——為 AI 輔助前端開發打造確定性的安全柵欄
 
 [![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
@@ -10,36 +10,19 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18019/badge)](https://www.bestpractices.dev/en/projects/18019/passing)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
-## 特色
+由 AI Agent 自動寫程式，不代表要承擔供應鏈投毒、DOM XSS 漏洞或終端機失控的風險。本樣板採用精簡、零冗餘相依的 **Lit 3 + TypeScript + esbuild** 技術架構，並透過四道安全柵欄防護：
 
-- **技術架構**：
-    - Lit 3 + TypeScript 嚴格模式，使用 esbuild Bundling
-- **套件安全**：
-    - 盡量少用第三方套件
-    - 相依性套件鎖定精確版本號，至少發佈 7 天後才可安裝
-    - 以 pnpm 從 npm registry 取得，CI 不允許變動 `pnpm-lock.yaml`
-    - 停用套件安裝時自動執行的腳本 (Install Scripts)，僅允許 esbuild 執行
-    - 以 Dependabot 與 `pnpm audit` 追蹤更新及漏洞
-- **內容安全**：
-    - 嚴格的內容安全政策 (CSP)，阻擋未授權的 inline script
-    - 啟用 Trusted Types，阻擋以字串直接寫入 HTML 造成的 XSS
-- **程式碼品質**：ESLint 啟用型別資訊, `security` 與 `lit` 規則
-- **開發環境**：以非 root 執行並移除所有系統權限 (capabilities)，限制 Process 在執行期間取得比目前更高的權限
+| 安全柵欄 | 防護目標 | 運作機制 |
+| :--- | :--- | :--- |
+| **1. 沙箱隔離** | 無 root 容器隔離 | Non-root 使用者、`--cap-drop=ALL`、`no-new-privileges`、基礎映像檔鎖定 SHA256 雜湊值（支援 Docker 與 Podman）。 |
+| **2. 供應鏈防護** | 零時差惡意套件防禦 | 正式環境僅含單一官方相依套件（`lit`）、精確版本鎖定、新套件發布 7 天冷卻期、禁止信任度降級（`no-downgrade`）。 |
+| **3. 正式環境與靜態檢查** | DOM XSS 免疫 | 嚴格 CSP（`default-src 'none'`）、強制 Trusted Types（僅白名單放行 `lit-html`）、禁止行內規則覆寫（`noInlineConfig`）。 |
+| **4. AI 治理規範** | Agent 權限控管 | `AGENTS.md` 防止提示詞注入、高風險操作須經維護者同意，以及針對 `dist/` 建置產物的自動化金鑰洩漏掃描。 |
 
 
-## 運作方式
+## AI Agent 閱讀入口
 
-```mermaid
-flowchart TD
-  N[npm registry] -->|packages| P[pnpm]
-  Dev[Developer] -->|source, SITE_URL| B[esbuild script]
-  P -->|dependencies| B
-  B -->|build output| D[dist/]
-  D -->|serve| S[Dev server]
-  U[User] -->|open page| Br[Browser: Lit app]
-  S -->|HTML, JS, CSP| Br
-```
-推送或對 `main` 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
+修改程式碼前，請先閱讀 [AI 助理守則](AGENTS.zh-TW.md) 確認協作規範，再依需求參閱[安全柵欄](guides/guardrails.zh-TW.md)與[架構說明](guides/architecture.zh-TW.md)。
 
 
 ## 版本紀錄
@@ -66,15 +49,19 @@ flowchart TD
 3. 執行 **Reopen in Container** 在容器中重新開啟
 4. 相依性套件會自動安裝，請稍待
 5. 將 `.env.development.example` 複製為 `.env.development`
-6. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
+6. 執行 `pnpm build` 前請先設定 `SITE_URL`，僅執行 `pnpm dev` 本機開發則無需修改（GitHub Actions 設定請參閱[架構說明](guides/architecture.zh-TW.md#網站網址)）
+
+7. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
 
 
-## 網站網址
+**容器內終端機快速初始化（適合 CLI / AI Agent 直接執行）：**
 
-正式建置 (`pnpm build`) 需要 `SITE_URL`，也就是網站對外的網址，例如 `https://example.com`，用於每個頁面的 `canonical` 與 `hreflang` 連結。`pnpm dev` 不需要。
-
-- **本機**：`.env.development.example` 已有範例值，佈署前請改成你自己的網址。
-- **GitHub Actions**：到 **Settings > Secrets and variables > Actions > Variables** 新增 `SITE_URL`。使用樣板建立 repo 時，repository variable 不會一併複製，請在第一次 CI 執行前先加上。
+```bash
+pnpm install --frozen-lockfile
+cp .env.development.example .env.development
+# 執行 pnpm build 前，請先在 .env.development 設定 SITE_URL
+pnpm dev
+```
 
 
 ## 常用指令
@@ -82,7 +69,7 @@ flowchart TD
 | 指令             | 說明                                 |
 | ---------------- | ----------------------------------- |
 | `pnpm dev`       | 建置並啟動開發伺服器 `127.0.0.1:8000` |
-| `pnpm build`     | 建置並輸出至 `dist/` (需要SITE_URL)  |
+| `pnpm build`     | 建置並輸出至 `dist/` (需要 `SITE_URL` )  |
 | `pnpm typecheck` | 執行 TypeScript 型別檢查             |
 | `pnpm lint`      | 執行 ESLint                         |
 | `pnpm check`     | 執行型別檢查與 ESLint                |
