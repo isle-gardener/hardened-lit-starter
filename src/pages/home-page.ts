@@ -1,11 +1,11 @@
-import { LitElement, html, nothing } from 'lit';
+import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { SYS_KEYS, t, type MessageKey } from '../shared/system-messages/index.ts';
-import { languageOptions } from '../shared/locales/index.ts';
 import { homePageStyles } from './home-page.styles.ts';
+import '../components/language-switch.ts';
 import '../components/feature-card.ts';
 
-const { HOME, UI } = SYS_KEYS;
+const { HOME } = SYS_KEYS;
 
 const features: { title: MessageKey; description: MessageKey }[] = [
   { title: HOME.CSP_TITLE, description: HOME.CSP_DESCRIPTION },
@@ -21,17 +21,7 @@ export class HomePage extends LitElement {
   override render() {
     return html`
       <main>
-        <nav class="lang" aria-label=${t(UI.LANGUAGE_SWITCH)}>
-          ${languageOptions.map(
-            ({ code, label }) => html`<a
-              href="../${code}/"
-              lang=${code}
-              hreflang=${code}
-              aria-current=${code === document.documentElement.lang ? 'page' : nothing}
-              >${label}</a
-            >`,
-          )}
-        </nav>
+        <language-switch></language-switch>
         <h1>${t(HOME.TITLE)}</h1>
         <p class="tagline">${t(HOME.TAGLINE)}</p>
         <a
