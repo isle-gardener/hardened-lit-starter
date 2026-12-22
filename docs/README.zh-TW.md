@@ -63,9 +63,10 @@ GitHub Actions 的設定方式請看[架構說明](guides/architecture.zh-TW.md#
 
 | 指令 | 說明 |
 | :--- | :--- |
-| `pnpm dev` | 建置並啟動開發伺服器 `127.0.0.1:8000` |
+| `pnpm dev` | 建置並啟動開發伺服器 `127.0.0.1:8000` (不含語系頁面) |
 | `pnpm check` | 型別檢查與 ESLint |
 | `pnpm build` | 建置到 `dist/` (需要 `SITE_URL`) |
+| `pnpm preview` | 預覽建置結果 (可切換語言)，開啟 http://127.0.0.1:8001/en/ |
 | `pnpm test` | 單元測試 |
 
 個別執行：
