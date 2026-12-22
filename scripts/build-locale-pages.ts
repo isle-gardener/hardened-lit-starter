@@ -3,11 +3,13 @@ import { catalogs } from '../src/shared/system-messages/catalogs.ts';
 import { locales, defaultLocale, type Locale } from '../src/shared/system-messages/supported-locales.ts';
 import { escapeHtml, replaceTag, canonicalLink } from './page-meta.ts';
 
+export { locales, defaultLocale };
+
 const { META } = SYS_KEYS;
 
 
 // siteUrl comes from getSiteUrl(), which never ends with a slash.
-const pageUrl = (siteUrl: string, locale: Locale): string => `${siteUrl}/${locale}/`;
+export const pageUrl = (siteUrl: string, locale: Locale): string => `${siteUrl}/${locale}/`;
 
 const alternate = (siteUrl: string, hreflang: string, locale: Locale): string =>
   `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(pageUrl(siteUrl, locale))}">`;
@@ -20,6 +22,16 @@ const seoLinks = (siteUrl: string, locale: Locale): string => {
   ];
   return links.map((link) => `  ${link}\n`).join('');
 };
+
+const openGraph = (siteUrl: string, locale: Locale, title: string, description: string): string =>
+  [
+    ['og:type', 'website'],
+    ['og:url', pageUrl(siteUrl, locale)],
+    ['og:title', title],
+    ['og:description', description],
+    ['og:locale', locale.replace('-', '_')],
+  ].map(([property = '', content = '']) =>
+    `  <meta property="${property}" content="${escapeHtml(content)}">\n`).join('');
 
 const renderPage = (template: string, locale: Locale, siteUrl: string): string => {
   const messages = catalogs.get(locale);
@@ -37,7 +49,7 @@ const renderPage = (template: string, locale: Locale, siteUrl: string): string =
     /<meta name="description" content=".*?">/,
     `<meta name="description" content="${escapeHtml(messages[META.DESCRIPTION])}">`,
   );
-  return replaceTag(withDescription, /<\/head>/, `${seoLinks(siteUrl, locale)}</head>`);
+  return replaceTag(withDescription, /<\/head>/, `${seoLinks(siteUrl, locale)}${openGraph(siteUrl, locale, messages[META.TITLE], messages[META.DESCRIPTION])}</head>`);
 };
 
 export const renderPages = (template: string, siteUrl: string, outDir: string) =>
