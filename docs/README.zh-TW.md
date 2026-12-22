@@ -2,7 +2,9 @@
 
 🌐 [English](../README.md) | **臺灣正體中文**
 
-以 [Lit](https://lit.dev/) 與 TypeScript 建立的最小化樣板，採用安全性優先的設計
+**讓 AI 放手寫程式，安全底線由樣板先守著。**
+
+以 [Lit](https://lit.dev/) 與 TypeScript 建立的前端樣板，把容器隔離、套件管制、瀏覽器防護與 AI 協作守則預先設定好。
 
 [![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
@@ -10,90 +12,84 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18019/badge)](https://www.bestpractices.dev/en/projects/18019/passing)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
-## 特色
+## 為什麼需要它
 
-- **技術架構**：
-    - Lit 3 + TypeScript 嚴格模式，使用 esbuild Bundling
-- **套件安全**：
-    - 盡量少用第三方套件
-    - 相依性套件鎖定精確版本號，至少發佈 7 天後才可安裝
-    - 以 pnpm 從 npm registry 取得，CI 不允許變動 `pnpm-lock.yaml`
-    - 停用套件安裝時自動執行的腳本 (Install Scripts)，僅允許 esbuild 執行
-    - 以 Dependabot 與 `pnpm audit` 追蹤更新及漏洞
-- **內容安全**：
-    - 嚴格的內容安全政策 (CSP)，阻擋未授權的 inline script
-    - 啟用 Trusted Types，阻擋以字串直接寫入 HTML 造成的 XSS
-- **程式碼品質**：ESLint 啟用型別資訊, `security` 與 `lit` 規則
-- **開發環境**：以非 root 執行並移除所有系統權限 (capabilities)，限制 Process 在執行期間取得比目前更高的權限
+AI Agent 幾秒就能裝好一個套件、改好一段程式。問題是，你每一次都有看清楚嗎？
 
+資安不必從讀完一整本指南開始。先從一個預設值就比較安全的專案開始。
 
-## 運作方式
+| 你擔心的事 | 樣板預先做好的事 |
+| :--- | :--- |
+| 裝到剛發佈就被植入惡意程式的套件 | 發佈未滿 7 天不安裝，版本精確鎖定，信任度不可降級 |
+| 安裝套件時被偷跑腳本 | Install Scripts 只允許 esbuild |
+| 相依性套件多到無從檢查 | 執行期直接相依性套件只有 `lit` |
+| 網頁被注入惡意指令碼 (XSS) | 嚴格 CSP 與 Trusted Types |
+| AI 或開發工具影響到本機 | Dev Container 以非 root 執行，移除所有 capabilities |
+| AI 被 Issue 或網頁裡的文字帶著走 | `AGENTS.md` 規定外部內容一律視為不可信資料 |
+| AI 自行安裝套件、commit 或 push | `AGENTS.md` 要求先經維護者同意 |
+| 金鑰混進建置產物 | 測試掃描 `dist/` 內的常見金鑰格式 |
+| 有問題的程式混進 `main` | CI 與 CodeQL 自動檢查 |
 
-```mermaid
-flowchart TD
-  N[npm registry] -->|packages| P[pnpm]
-  Dev[Developer] -->|source, SITE_URL| B[esbuild script]
-  P -->|dependencies| B
-  B -->|build output| D[dist/]
-  D -->|serve| S[Dev server]
-  U[User] -->|open page| Br[Browser: Lit app]
-  S -->|HTML, JS, CSP| Br
-```
-推送或對 `main` 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
-
-
-## 版本紀錄
-
-各版本差異請見 [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases)。
-
-> [!IMPORTANT]
-> 由本樣板建立的 repo 不會自動更新，也不會主動通知你。要接收新版通知，請到[樣板 repo](https://github.com/isle-gardener/hardened-lit-starter) 選 **Watch > Custom > Releases**。
-
+完整機制請看[安全柵欄](guides/guardrails.zh-TW.md)。
 
 ## 快速開始
 
 **環境需求：**
 
-- Docker or Podman
-  - 在 VS Code 中設定 `"dev.containers.dockerPath": "podman"` | `"docker"`
+- Docker 或 Podman (使用 Podman 時，將 VS Code 的 `dev.containers.dockerPath` 設為 `podman`)
 - Visual Studio Code
 - Dev Containers 擴充套件
 
-**啟動步驟：**
+### 本機開發
 
-1. 點選 **Use this template** 建立自己的 repo，再 clone 到本機
-2. 使用 VS Code 開啟此 repo
-3. 執行 **Reopen in Container** 在容器中重新開啟
-4. 相依性套件會自動安裝，請稍待
-5. 將 `.env.development.example` 複製為 `.env.development`
-6. 執行 `pnpm dev`，再開啟 http://127.0.0.1:8000
+1. 點選 **Use this template** 建立自己的 repo
+2. 將 repo clone 到本機
+3. 以 VS Code 開啟資料夾
+4. 執行 **Reopen in Container**, 等相依性套件安裝完成
+5. 在容器內執行 `pnpm dev`
+6. 開啟 http://127.0.0.1:8000
 
+### 正式建置
 
-## 網站網址
+1. 將 `.env.development.example` 複製為 `.env.development`
+2. 設定 `SITE_URL`
+3. 執行 `pnpm build`
 
-正式建置 (`pnpm build`) 需要 `SITE_URL`，也就是網站對外的網址，例如 `https://example.com`，用於每個頁面的 `canonical` 與 `hreflang` 連結。`pnpm dev` 不需要。
-
-- **本機**：`.env.development.example` 已有範例值，佈署前請改成你自己的網址。
-- **GitHub Actions**：到 **Settings > Secrets and variables > Actions > Variables** 新增 `SITE_URL`。使用樣板建立 repo 時，repository variable 不會一併複製，請在第一次 CI 執行前先加上。
-
+GitHub Actions 的設定方式請看[架構說明](guides/architecture.zh-TW.md#網站網址)。
 
 ## 常用指令
 
-| 指令             | 說明                                 |
-| ---------------- | ----------------------------------- |
-| `pnpm dev`       | 建置並啟動開發伺服器 `127.0.0.1:8000` |
-| `pnpm build`     | 建置並輸出至 `dist/` (需要SITE_URL)  |
-| `pnpm typecheck` | 執行 TypeScript 型別檢查             |
-| `pnpm lint`      | 執行 ESLint                         |
-| `pnpm check`     | 執行型別檢查與 ESLint                |
-| `pnpm test`      | 執行單元測試                         |
-| `pnpm test:report` | 執行單元測試，並輸出 JUnit 報告至 `docs/test-reports/` |
+依執行順序排列：
 
+| 指令 | 說明 |
+| :--- | :--- |
+| `pnpm dev` | 建置並啟動開發伺服器 `127.0.0.1:8000` |
+| `pnpm check` | 型別檢查與 ESLint |
+| `pnpm build` | 建置到 `dist/` (需要 `SITE_URL`) |
+| `pnpm test` | 單元測試 |
+
+個別執行：
+
+| 指令 | 說明 |
+| :--- | :--- |
+| `pnpm typecheck` | 只做 TypeScript 型別檢查 |
+| `pnpm lint` | 只執行 ESLint |
+| `pnpm test:report` | 單元測試，JUnit 報告輸出到 `docs/test-reports/` |
+
+## 建立後的兩件事
+
+1. 在自己的 repo 設定 `main` 保護規則 (不會隨樣板複製)
+2. 到[本樣板 repo](https://github.com/isle-gardener/hardened-lit-starter) 選 **Watch > Custom > Releases** 接收新版通知，版本差異見 [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases)
+
+樣板能降低風險，仍請 review AI 產出的程式。
+
+## 給 AI Agent
+
+修改程式前，先讀 [AI 助理守則](AGENTS.zh-TW.md)，再依需求參閱[安全柵欄](guides/guardrails.zh-TW.md)與[架構說明](guides/architecture.zh-TW.md)。
 
 ## 參與貢獻
 
-請參閱 [參與貢獻](CONTRIBUTING.zh-TW.md)
-
+歡迎一起把柵欄做得更穩，請參閱[參與貢獻](CONTRIBUTING.zh-TW.md)。
 
 ## 授權
 
