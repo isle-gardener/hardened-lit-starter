@@ -6,8 +6,8 @@ import { featureCardStyles } from './feature-card.styles';
 export class FeatureCard extends LitElement {
   static override styles = featureCardStyles;
 
-  @property({ type: String }) heading = '';
-  @property({ type: String }) description = '';
+  @property({ type: String }) accessor heading = '';
+  @property({ type: String }) accessor description = '';
 
   override render() {
     return html`
