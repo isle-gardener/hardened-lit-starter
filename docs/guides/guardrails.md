@@ -5,6 +5,7 @@
 - **Package security**:
     - Third-party packages are kept to a minimum
     - Dependencies pinned to exact versions; packages must be at least 7 days old to install
+    - The cooldown reduces risk but cannot stop malicious packages that stay undetected for more than 7 days
     - Fetched from the npm registry with pnpm; CI does not allow changes to `pnpm-lock.yaml`
     - Install scripts disabled, except for esbuild
     - Updates and vulnerabilities tracked with Dependabot and `pnpm audit`

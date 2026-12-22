@@ -14,7 +14,7 @@ flowchart TD
   U[User] -->|open page| Br[Browser: Lit app]
   S -->|HTML, JS, CSP| Br
 ```
-推送或對 `main` 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
+推送到 main，或對 main 提交 PR 時，由 GitHub Actions 執行檢查、測試與建置。
 
 ## 網站網址
 
@@ -28,12 +28,13 @@ flowchart TD
 
 ```text
 .
-├── .devcontainer/          # 無 root 容器設定（devcontainer.json、Dockerfile、podman/）
+├── .devcontainer/          # 非 root 容器設定（devcontainer.json、Dockerfile、podman/）
 ├── .github/                # CI、CodeQL、Scorecard 工作流程與 dependabot.yml
 ├── docs/                   # 開發指南、測試規格與報告、臺灣正體中文文件
 ├── public/                 # 靜態 HTML 樣板（index.html）與全域樣式
 ├── scripts/                # 建置流程（esbuild.config.ts、build-locale-pages.ts、site.env.ts）
 ├── src/                    # Lit 3 應用程式原始碼（app-root.ts、components/、pages/）
+│   └─ shared/              # 語系 (locales/) 與系統訊息 (system-messages/)
 ├── tests/                  # 單元測試（node:test）
 ├── AGENTS.md               # AI Agent 執行權限、Commit 規範與防護提示詞注入
 ├── eslint.config.js        # 嚴格型別、Lit 與資安靜態檢查規則（noInlineConfig）

@@ -15,6 +15,7 @@ flowchart TD
   U[User] -->|open page| Br[Browser: Lit app]
   S -->|HTML, JS, CSP| Br
 ```
+
 GitHub Actions runs checks, tests, and the build on pushes and
 pull requests to `main`.
 
@@ -31,12 +32,13 @@ Production builds (`pnpm build`) require `SITE_URL`, the public origin of your s
 
 ```text
 .
-├── .devcontainer/          # Rootless container config (devcontainer.json, Dockerfile, podman/)
+├── .devcontainer/          # Non-root container config (devcontainer.json, Dockerfile, podman/)
 ├── .github/                # CI, CodeQL, Scorecard workflows & dependabot.yml
 ├── docs/                   # Guides, test specs/reports, and zh-TW documentation
 ├── public/                 # Static HTML template (index.html) and global styles
 ├── scripts/                # Build pipeline (esbuild.config.ts, build-locale-pages.ts, site.env.ts)
 ├── src/                    # Lit 3 application source (app-root.ts, components/, pages/)
+│   └── shared/             # Locales (locales/) and system messages (system-messages/)
 ├── tests/                  # Unit tests (node:test)
 ├── AGENTS.md               # AI agent permissions, commit rules, and prompt-injection guardrails
 ├── eslint.config.js        # Type-aware, Lit, and security lint rules (noInlineConfig)
