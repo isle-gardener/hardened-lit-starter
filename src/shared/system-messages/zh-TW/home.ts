@@ -6,7 +6,7 @@ import type { SYS_KEYS, KeysOf } from '../keys.ts';
  */
 export const home: Record<KeysOf<typeof SYS_KEYS.HOME>, string> = {
   'home.title':                 '打造更安全的網頁應用程式',
-  'home.tagline':               '為你的下一個專案提供安全且易於使用的起點。',
+  'home.tagline':               '為 AI 輔助開發設下資安護欄的 Lit + TypeScript 樣板。',
   'home.cta':                   '使用此範本',
   'home.csp_title':             '內容安全政策',
   'home.csp_description':       '嚴格的預設政策有助於防止跨網站指令碼攻擊。',
