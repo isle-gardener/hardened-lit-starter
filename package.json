@@ -14,7 +14,8 @@
     "lint": "eslint src scripts tests",
     "check": "pnpm typecheck && pnpm lint",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "test:report": "mkdir -p docs/test-reports && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=docs/test-reports/junit.xml \"tests/**/*.test.ts\""
+    "test:report": "mkdir -p docs/test-reports && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=docs/test-reports/junit.xml \"tests/**/*.test.ts\"",
+    "preview": "esbuild --servedir=dist --serve=127.0.0.1:8001"
   },
   "packageManager": "pnpm@12.27.0",
   "dependencies": {

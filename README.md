@@ -63,9 +63,10 @@ In the order you would run them:
 
 | Command | Description |
 | :--- | :--- |
-| `pnpm dev` | Build and start the dev server at `127.0.0.1:8000` |
+| `pnpm dev` | Build and start the dev server at `127.0.0.1:8000` (no locale pages) |
 | `pnpm check` | Type check and ESLint |
 | `pnpm build` | Build to `dist/` (requires `SITE_URL`) |
+| `pnpm preview` | Preview the build with language switching at http://127.0.0.1:8001/en/ |
 | `pnpm test` | Unit tests |
 
 Run individually:
