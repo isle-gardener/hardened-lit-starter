@@ -8,7 +8,6 @@ AI 助理在本專案中必須遵守的規則。
 
 - 1.1 進行任何變更前，先閱讀 `CONTRIBUTING.md`
 - 1.2 程式碼及註解使用英文
-- 1.3 使用臺灣正體中文及臺灣用語（避免中國用語）；正體中文版文件收錄於 `docs/`
 
 ## 2. 執行權限
 
@@ -20,7 +19,7 @@ AI 助理在本專案中必須遵守的規則。
 須先取得 repo 維護者同意：
 
 - 安裝、更新或移除套件
-- 修改 `AGENTS*.md`
+- 修改 `AGENTS*.md` 或 `.github/copilot-instructions.md`
 - 修改 `eslint.config.js` 或 `tsconfig.json`
 - 修改 `pnpm-lock.yaml` 或 `pnpm-workspace.yaml`
 - 建置、拉取或重建容器
@@ -53,16 +52,16 @@ AI 助理在本專案中必須遵守的規則。
   - `type`：必填，使用 `feat`、`fix`、`docs`、`refactor`、`test`、`build`、`ci`、`chore` 其中之一
   - `scope`：選填
   - `subject`：英文
-  - 內文：空一行後，使用正體中文，說明變更項目、原因與影響
+  - 內文：空一行後，說明變更項目、原因與影響
   - 不加共同作者署名（Co-authored-by）
 - 5.2 每個 commit 只含一項邏輯變更；diff 含多項時，先提出拆分方案，逐一取得同意
 - 5.3 逐一指定檔案加入暫存區；禁止 `git add .` 與 `git add -A`
-- 5.4 分支命名：`type/short-desc`；同一時間只在一條分支上作業
-- 5.5 PR 標題沿用 5.1；描述使用正體中文，說明變更內容、原因與驗證方式
+- 5.4 分支命名：`type/short-desc`
+- 5.5 PR 標題沿用 5.1；描述需說明變更內容、原因與驗證方式
 - 5.6 commit 前，先出示本次要 commit 的 diff（staged）與 commit message，等待同意
 - 5.7 每次 `git push` 都須單獨提出，不與其他指令串接，等待確認
+- 5.8 改寫歷史前 (`commit --amend`、`rebase`、`reset`、force push)，須先取得同意
 
 ## 6. 維護
 
 - 6.1 共通規則須與英文版一致；語言及協作專屬規則可不同
-- 6.2 引用規則時，附檔名、編號與簡述，例如「AGENTS 5.2（每個 commit 只含一項邏輯變更）」
