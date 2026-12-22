@@ -6,8 +6,7 @@ import type { SYS_KEYS, KeysOf } from '../keys.ts';
  */
 export const home: Record<KeysOf<typeof SYS_KEYS.HOME>, string> = {
   'home.title':                 'Hardened Lit Starter',
-  'home.tagline':               'Security-first Lit + TypeScript starter. Clone and start coding.',
-  'home.cta':                   'Use this template',
+  'home.tagline':               'Security guardrails for AI-assisted Lit + TypeScript development.',  'home.cta':                   'Use this template',
   'home.csp_title':             'Strict CSP',
   'home.csp_description':       'Only your own scripts run; inline scripts are blocked.',
   'home.tt_title':              'Trusted Types',
