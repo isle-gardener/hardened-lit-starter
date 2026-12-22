@@ -1,4 +1,5 @@
 import { renderPages as renderLocalizedPages } from './build-locale-pages.ts';
+import { renderSiteFiles as renderRootFiles } from './site-files.ts';
 
 const publicDir = 'public';
 const distDir = 'dist';
@@ -22,11 +23,16 @@ export const assets = {
   source: {
     html: `${publicDir}/index.html`,
     css: `${publicDir}/global.css`,
+    headers: `${publicDir}/_headers`,
   },
   target: {
     css: `${distDir}/global.css`,
+    headers: `${distDir}/_headers`,
   },
 } as const;
 
 export const renderPages = (template: string, siteUrl: string) =>
   renderLocalizedPages(template, siteUrl, prod.outDir);
+
+export const renderSiteFiles = (siteUrl: string) =>
+  renderRootFiles(siteUrl, prod.outDir);

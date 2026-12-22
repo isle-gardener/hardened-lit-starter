@@ -1,6 +1,6 @@
 import { build, context, type BuildOptions } from 'esbuild';
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { buildEntry, buildTarget, dev, prod, assets, renderPages } from './build-config.ts';
+import { buildEntry, buildTarget, dev, prod, assets, renderPages, renderSiteFiles } from './build-config.ts';
 import { getSiteUrl } from './site.env.ts';
 
 const options: BuildOptions = {
@@ -24,8 +24,13 @@ if (process.argv.includes('--dev')) {
   await build({ ...options, minify: true, outfile: prod.bundlePath });
   cpSync(assets.source.css, assets.target.css);
   const template = readFileSync(assets.source.html, 'utf8');
-  for (const page of renderPages(template, getSiteUrl())) {
+  cpSync(assets.source.headers, assets.target.headers);
+  const siteUrl = getSiteUrl();
+  for (const page of renderPages(template, siteUrl)) {
     mkdirSync(page.dir, { recursive: true });
     writeFileSync(page.file, page.html);
+  }
+  for (const { file, content } of renderSiteFiles(siteUrl)) {
+    writeFileSync(file, content);
   }
 }
