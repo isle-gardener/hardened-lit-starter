@@ -2,14 +2,6 @@
 
 AI assistants working in this repository must follow these rules.
 
-<!--
-Language override (optional):
-Default: English.
-To enable Taiwan Traditional Chinese conventions and collaboration rules,
-uncomment the following line:
-- Follow docs/AGENTS.zh-TW.md
--->
-
 ## 1. General Principles
 
 - 1.1 Read `CONTRIBUTING.md` before making any changes.
@@ -25,7 +17,7 @@ The following actions may be performed without approval:
 The following actions require approval from the repository maintainer:
 
 - Installing, updating, or removing dependencies
-- Modifying `AGENTS*.md`
+- Modifying `AGENTS*.md` or `.github/copilot-instructions.md`
 - Modifying `eslint.config.js` or `tsconfig.json`
 - Modifying `pnpm-lock.yaml` or `pnpm-workspace.yaml`
 - Building, pulling, or rebuilding containers
@@ -61,12 +53,12 @@ The following actions require approval from the repository maintainer:
   - Do not add co-author attribution (`Co-authored-by`).
 - 5.2 Each commit must contain only one logical change. If a diff contains multiple logical changes, propose a splitting plan and obtain approval for each change.
 - 5.3 Stage files individually by explicitly specifying each file path. Do not use `git add .` or `git add -A`.
-- 5.4 Branch naming: `type/short-desc`. Work on only one branch at a time.
+- 5.4 Branch naming: `type/short-desc`.
 - 5.5 Use the format in 5.1 for PR titles. PR descriptions must explain the changes, reasons, and verification methods.
 - 5.6 Before committing, show the staged diff and commit message, then wait for approval.
 - 5.7 Request approval for each `git push` separately. Do not chain a push with other commands; wait for confirmation.
+- 5.8 Request approval before rewriting history (`commit --amend`, `rebase`, `reset`, force push).
 
 ## 6. Maintenance
 
 - 6.1 Keep shared rules consistent across language versions. Language- and collaboration-specific rules may differ.
-- 6.2 When citing a rule, include the filename, section number, and a brief description. For example: "AGENTS.md 5.2 (Each commit must contain only one logical change)."
