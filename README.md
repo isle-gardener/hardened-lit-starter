@@ -9,6 +9,7 @@ A front-end template built with [Lit](https://lit.dev/) and TypeScript, with con
 [![CI](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/github/license/isle-gardener/lit-agent-guardrails)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/isle-gardener/lit-agent-guardrails)](https://github.com/isle-gardener/lit-agent-guardrails/releases)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18019/badge)](https://www.bestpractices.dev/en/projects/18019/passing)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
