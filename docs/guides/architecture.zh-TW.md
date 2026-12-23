@@ -34,7 +34,7 @@ flowchart TD
 ├── public/                 # 靜態 HTML 樣板（index.html）與全域樣式
 ├── scripts/                # 建置流程（esbuild.config.ts、build-locale-pages.ts、site.env.ts）
 ├── src/                    # Lit 3 應用程式原始碼（app-root.ts、components/、pages/）
-│   └─ shared/              # 語系 (locales/) 與系統訊息 (system-messages/)
+│   └── shared/             # 語系 (locales/) 與系統訊息 (system-messages/)
 ├── tests/                  # 單元測試（node:test）
 ├── AGENTS.md               # AI Agent 執行權限、Commit 規範與防護提示詞注入
 ├── eslint.config.js        # 嚴格型別、Lit 與資安靜態檢查規則（noInlineConfig）
