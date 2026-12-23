@@ -9,3 +9,4 @@
 - When 產生 sitemap，Then 列出所有語系頁面
 - When 產生 robots.txt，Then 指向 sitemap
 - When 產生語系頁面，Then 包含 Open Graph 標籤
+- When 產生語系頁面，Then og:locale 使用 language_TERRITORY 格式

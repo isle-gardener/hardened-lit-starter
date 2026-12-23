@@ -7,6 +7,15 @@ export { locales, defaultLocale };
 
 const { META } = SYS_KEYS;
 
+// Open Graph expects language_TERRITORY.
+// No default case: a missing locale fails the type check.
+const ogLocale = (locale: Locale): string => {
+  switch (locale) {
+    case 'en': return 'en_US';
+    case 'zh-TW': return 'zh_TW';
+  }
+};
+
 
 // siteUrl comes from getSiteUrl(), which never ends with a slash.
 export const pageUrl = (siteUrl: string, locale: Locale): string => `${siteUrl}/${locale}/`;
@@ -29,7 +38,7 @@ const openGraph = (siteUrl: string, locale: Locale, title: string, description: 
     ['og:url', pageUrl(siteUrl, locale)],
     ['og:title', title],
     ['og:description', description],
-    ['og:locale', locale.replace('-', '_')],
+    ['og:locale', ogLocale(locale)],
   ].map(([property = '', content = '']) =>
     `  <meta property="${property}" content="${escapeHtml(content)}">\n`).join('');
 

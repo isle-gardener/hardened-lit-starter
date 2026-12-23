@@ -27,4 +27,12 @@ void describe('Given a site URL', () => {
       assert.match(page.html, /property="og:title"/);
     }
   });
+
+  void it('When rendering locale pages, Then og:locale uses the language_TERRITORY format', () => {
+    const template = '<html lang="en"><head><title>t</title><meta name="description" content="d"></head></html>';
+    const pages = renderPages(template, siteUrl, 'dist');
+    const htmlOf = (locale: string): string => pages.find(({ dir }) => dir === `dist/${locale}`)?.html ?? '';
+    assert.match(htmlOf('en'), /property="og:locale" content="en_US"/);
+    assert.match(htmlOf('zh-TW'), /property="og:locale" content="zh_TW"/);
+  });
 });
