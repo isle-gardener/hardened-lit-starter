@@ -18,7 +18,7 @@ flowchart TD
 
 ## 網站網址
 
-正式建置 (`pnpm build`) 需要 `SITE_URL`，也就是網站對外的網址，例如 `https://example.com`，用於每個頁面的 `canonical` 與 `hreflang` 連結。`pnpm dev` 不需要。
+正式建置 (`pnpm build`) 需要 `SITE_URL`，也就是網站對外的網址，例如 `https://example.com`，用於每個頁面的 `canonical` 與 `hreflang` 連結。建置也會依此網址在 `dist/` 產出根目錄轉址頁 (`index.html`)、`sitemap.xml` 與 `robots.txt`。`pnpm dev` 不需要。
 
 - **本機**：`.env.development.example` 已有範例值，部署前請改成你自己的網址。
 - **GitHub Actions**：到 **Settings > Secrets and variables > Actions > Variables** 新增 `SITE_URL`。使用樣板建立 repo 時，repository variable 不會一併複製，請在第一次 CI 執行前先加上。
@@ -32,7 +32,7 @@ flowchart TD
 ├── .github/                # CI、CodeQL、Scorecard 工作流程與 dependabot.yml
 ├── docs/                   # 開發指南、測試規格與報告、臺灣正體中文文件
 ├── public/                 # 靜態 HTML 樣板（index.html）與全域樣式
-├── scripts/                # 建置流程（esbuild.config.ts、build-locale-pages.ts、site.env.ts）
+├── scripts/                # 建置流程（esbuild.config.ts、build-locale-pages.ts、site.env.ts、site.files.ts）
 ├── src/                    # Lit 3 應用程式原始碼（app-root.ts、components/、pages/）
 │   └── shared/             # 語系 (locales/) 與系統訊息 (system-messages/)
 ├── tests/                  # 單元測試（node:test）
