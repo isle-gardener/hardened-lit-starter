@@ -1,5 +1,5 @@
 import { renderPages as renderLocalizedPages } from './build-locale-pages.ts';
-import { renderSiteFiles as renderRootFiles } from './site-files.ts';
+import { renderSiteFiles as renderRootFiles } from './site.files.ts';
 
 const publicDir = 'public';
 const distDir = 'dist';
