@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderSiteFiles } from '../../scripts/site-files.ts';
+import { renderSiteFiles } from '../../scripts/site.files.ts';
 import { renderPages } from '../../scripts/build-locale-pages.ts';
 
 const siteUrl = 'https://example.com';
