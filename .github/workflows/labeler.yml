@@ -2,8 +2,9 @@ name: Labeler
 
 # pull_request_target grants write access to fork PRs.
 # Never check out or run PR code in this workflow.
+# Fork PRs get a read-only token, so they are skipped.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, reopened]
 
@@ -11,6 +12,7 @@ permissions: {}
 
 jobs:
   label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
