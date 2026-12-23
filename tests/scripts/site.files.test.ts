@@ -12,6 +12,12 @@ void describe('Given a site URL', () => {
     assert.match(contentOf('index.html'), /url=\.\/en\//);
   });
 
+  void it('When rendering the root page, Then the CSP blocks all resources, base URIs and form actions', () => {
+    const policy = contentOf('index.html').match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1] ?? '';
+    assert.equal(policy, "default-src 'none'; base-uri 'none'; form-action 'none'");
+    assert.doesNotMatch(policy, /script-src|unsafe-/);
+  });
+
   void it('When rendering the sitemap, Then every locale page is listed', () => {
     assert.match(contentOf('sitemap.xml'), /https:\/\/example\.com\/en\//);
     assert.match(contentOf('sitemap.xml'), /https:\/\/example\.com\/zh-TW\//);
