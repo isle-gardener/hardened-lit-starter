@@ -1,0 +1,20 @@
+name: Labeler
+
+# pull_request_target grants write access to fork PRs.
+# Never check out or run PR code in this workflow.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened]
+
+permissions: {}
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0

@@ -1,0 +1,9 @@
+# Label PRs by branch name (type/short-desc).
+enhancement:
+  - head-branch: '^feat/'
+bug:
+  - head-branch: '^fix/'
+documentation:
+  - head-branch: '^docs/'
+maintenance:
+  - head-branch: '^(build|ci|chore|refactor|test)/'
