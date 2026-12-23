@@ -5,7 +5,7 @@ import type { SYS_KEYS, KeysOf } from '../keys.ts';
  * @description Home page messages (English). Safe to delete with the home page.
  */
 export const home: Record<KeysOf<typeof SYS_KEYS.HOME>, string> = {
-  'home.title':                 'Hardened Lit Starter',
+  'home.title':                 'Lit Agent Guardrails',
   'home.tagline':               'Security guardrails for AI-assisted Lit + TypeScript development.', 
   'home.cta':                   'Use this template',
   'home.csp_title':             'Strict CSP',

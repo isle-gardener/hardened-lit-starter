@@ -1,14 +1,14 @@
-# Hardened-Lit-Starter
+# Hit-Agent-Guardrails
 
 🌐 **English** | [臺灣正體中文](docs/README.zh-TW.md)
 
 **Let AI write the code. Keep the security baseline in place.**
 
-A front-end starter built with [Lit](https://lit.dev/) and TypeScript, with container isolation, package controls, browser protections and AI collaboration rules already set up.
+A front-end template built with [Lit](https://lit.dev/) and TypeScript, with container isolation, package controls, browser protections and AI collaboration rules already set up.
 
-[![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/github/license/isle-gardener/hardened-lit-starter)](LICENSE)
+[![CI](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/github/license/isle-gardener/lit-agent-guardrails)](LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18019/badge)](https://www.bestpractices.dev/en/projects/18019/passing)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
@@ -80,7 +80,7 @@ Run individually:
 ## Two Things to Do After Creating Your Repo
 
 1. Set up protection rules for `main` in your repo (they are not copied from the template)
-2. On the [template repo](https://github.com/isle-gardener/hardened-lit-starter), select **Watch > Custom > Releases** to get notified of new versions. See [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases) for changes
+2. On the [template repo](https://github.com/isle-gardener/lit-agent-guardrails), select **Watch > Custom > Releases** to get notified of new versions. See [Releases](https://github.com/isle-gardener/lit-agent-guardrails/releases) for changes
 
 The template reduces risk, but you should still review AI-generated code.
 

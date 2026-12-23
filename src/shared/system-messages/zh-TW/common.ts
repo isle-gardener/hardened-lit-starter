@@ -13,7 +13,7 @@ export const common: Record<CommonKey, string> = {
   'ui.loading':              '載入中…',
   'ui.welcome':              '哈囉，{displayName}',
   'ui.language_switch':      '語言',
-  'meta.title':              'Hardened Lit Starter - AI 輔助開發的資安護欄',
+  'meta.title':              'Lit Agent Guardrails - AI 輔助開發的資安護欄',
   'meta.description':        '為 AI 輔助開發設下資安護欄的 Lit + TypeScript 樣板。',
   'errors.invalid_argument': '提供的參數無效',
   'errors.unauthorized':     '執行此操作須取得授權',

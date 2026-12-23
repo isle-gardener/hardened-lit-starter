@@ -1,4 +1,4 @@
-# Hardened-Lit-Starter
+# Lit-Agent-Guardrails
 
 🌐 [English](../README.md) | **臺灣正體中文**
 
@@ -6,9 +6,9 @@
 
 以 [Lit](https://lit.dev/) 與 TypeScript 建立的前端樣板，把容器隔離、套件管制、瀏覽器防護與 AI 協作守則預先設定好。
 
-[![CI](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/hardened-lit-starter/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/github/license/isle-gardener/hardened-lit-starter)](../LICENSE)
+[![CI](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml/badge.svg)](https://github.com/isle-gardener/lit-agent-guardrails/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/github/license/isle-gardener/lit-agent-guardrails)](../LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18019/badge)](https://www.bestpractices.dev/en/projects/18019/passing)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18019/baseline)](https://www.bestpractices.dev/en/projects/18019/baseline-2)
 
@@ -80,7 +80,7 @@ GitHub Actions 的設定方式請看[架構說明](guides/architecture.zh-TW.md#
 ## 建立後的兩件事
 
 1. 在自己的 repo 設定 `main` 保護規則 (不會隨樣板複製)
-2. 到[本樣板 repo](https://github.com/isle-gardener/hardened-lit-starter) 選 **Watch > Custom > Releases** 接收新版通知，版本差異見 [Releases](https://github.com/isle-gardener/hardened-lit-starter/releases)
+2. 到[本樣板 repo](https://github.com/isle-gardener/lit-agent-guardrails) 選 **Watch > Custom > Releases** 接收新版通知，版本差異見 [Releases](https://github.com/isle-gardener/lit-agent-guardrails/releases)
 
 樣板能降低風險，仍請 review AI 產出的程式。
 
