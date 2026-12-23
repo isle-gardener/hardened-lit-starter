@@ -1,4 +1,4 @@
-# Hit-Agent-Guardrails
+# Lit-Agent-Guardrails
 
 🌐 **English** | [臺灣正體中文](docs/README.zh-TW.md)
 
