@@ -14,7 +14,7 @@ export const common: Record<CommonKey, string> = {
   'ui.welcome':              '哈囉，{displayName}',
   'ui.language_switch':      '語言',
   'meta.title':              'Lit Agent Guardrails - AI 輔助開發的資安護欄',
-  'meta.description':        '為 AI 輔助開發設下資安護欄的 Lit + TypeScript 樣板。',
+  'meta.description':        'Lit + TypeScript 樣板，讓 AI 協助開發時也有資安護欄。',
   'errors.invalid_argument': '提供的參數無效',
   'errors.unauthorized':     '執行此操作須取得授權',
   'errors.forbidden':        '您沒有所須的權限，或目前的環境不支援此功能',
