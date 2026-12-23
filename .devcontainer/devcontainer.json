@@ -1,5 +1,5 @@
 {
-  "name": "hardened-lit-starter",
+  "name": "lit-agent-guardrails",
   "build": {
     "dockerfile": "Dockerfile"
   },

@@ -26,7 +26,7 @@ export class HomePage extends LitElement {
         <p class="tagline">${t(HOME.TAGLINE)}</p>
         <a
           class="cta"
-          href="https://github.com/isle-gardener/hardened-lit-starter/generate"
+          href="https://github.com/isle-gardener/lit-agent-guardrails/generate"
           rel="noopener noreferrer"
           >${t(HOME.CTA)}</a
         >
