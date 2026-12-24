@@ -62,3 +62,13 @@ The following actions require approval from the repository maintainer:
 ## 6. Maintenance
 
 - 6.1 Keep shared rules consistent across language versions. Language- and collaboration-specific rules may differ.
+
+## 7. Adding a Page
+
+Do not edit `scripts/` to add a page.
+
+- 7.1 Add the title and description keys to `keys.ts` and every locale under `src/shared/system-messages/`.
+- 7.2 Create the component in `src/pages/`.
+- 7.3 Add an entry to `src/shared/pages.ts`.
+- 7.4 Import the component and add its view in `src/app-root.ts`.
+- 7.5 `pnpm dev` serves only the home page. Verify other pages with `pnpm build`.

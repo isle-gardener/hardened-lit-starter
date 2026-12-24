@@ -65,3 +65,13 @@ AI 助理在本專案中必須遵守的規則。
 ## 6. 維護
 
 - 6.1 共通規則須與英文版一致；語言及協作專屬規則可不同
+
+## 7. 新增頁面
+
+新增頁面時不修改 `scripts/`。
+
+- 7.1 在 `keys.ts` 及 `src/shared/system-messages/` 的每個語系加入標題與描述的 key
+- 7.2 在 `src/pages/` 建立元件
+- 7.3 在 `src/shared/pages.ts` 加入一筆
+- 7.4 在 `src/app-root.ts` 匯入元件並加入對應畫面
+- 7.5 `pnpm dev` 只提供首頁，其他頁面用 `pnpm build` 驗證

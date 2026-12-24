@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prod, renderPages } from '../../scripts/build-config.ts';
+import { renderPages as renderLocalePages } from '../../scripts/build-locale-pages.ts';
 import { defaultLocale, locales } from '../../src/shared/system-messages/supported-locales.ts';
 import { SYS_KEYS, type MessageKey } from '../../src/shared/system-messages/keys.ts';
 import { en } from '../../src/shared/system-messages/en/index.ts';
@@ -51,7 +52,7 @@ void describe('Given a template and the supported locales', () => {
 void describe('Given any rendered locale page', () => {
   for (const locale of locales) {
     void it(`When checking ${locale}, Then lang equals the locale code`, () => {
-      assert.ok(htmlOf(locale).includes(`<html lang="${locale}">`));
+      assert.ok(htmlOf(locale).includes(`<html lang="${locale}" data-page="home">`));
     });
 
     void it(`When checking ${locale}, Then title and description come from its dictionary`, () => {
@@ -89,6 +90,25 @@ void describe('Given any rendered locale page', () => {
       );
     });
   }
+});
+
+void describe('Given a page in a nested folder', () => {
+  const nested = {
+    name: 'intro',
+    path: 'docs/intro/',
+    titleKey: SYS_KEYS.HOME.TITLE,
+    descriptionKey: SYS_KEYS.HOME.TAGLINE,
+  };
+  const [page] = renderLocalePages({ template, siteUrl, outDir: prod.outDir, pageList: [nested] });
+
+  void it('When rendering it, Then the folder, asset paths, URL and title follow the page', () => {
+    assert.ok(page);
+    assert.equal(page.file, `${prod.outDir}/en/docs/intro/index.html`);
+    assert.ok(page.html.includes('src="../../../bundle.js"'));
+    assert.ok(page.html.includes(`<link rel="canonical" href="${siteUrl}/en/docs/intro/">`));
+    assert.ok(page.html.includes(`<title>${en[SYS_KEYS.HOME.TITLE]}</title>`));
+    assert.ok(page.html.includes('data-page="intro"'));
+  });
 });
 
 void describe('Given a template missing a required tag', () => {

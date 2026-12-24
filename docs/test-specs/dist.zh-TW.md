@@ -10,3 +10,4 @@
 - When 掃描所有 js／css／html 檔，Then 不含 AWS access key
 - When 掃描所有 js／css／html 檔，Then 不含 GitHub token
 - When 掃描所有 js／css／html 檔，Then 不含 private key 區塊
+- When 比對頁面清單，Then 每個語系都有每一頁
