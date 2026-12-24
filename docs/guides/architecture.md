@@ -38,7 +38,7 @@ Production builds (`pnpm build`) require `SITE_URL`, the public origin of your s
 ├── public/                 # Static HTML template (index.html) and global styles
 ├── scripts/                # Build pipeline (esbuild.config.ts, build-locale-pages.ts, site.env.ts, site.files.ts)
 ├── src/                    # Lit 3 application source (app-root.ts, components/, pages/)
-│   └── shared/             # Locales (locales/) and system messages (system-messages/)
+│   └── shared/             # Locales (locales/) and system messages (system-messages/), page registry (pages.ts)
 ├── tests/                  # Unit tests (node:test)
 ├── AGENTS.md               # AI agent permissions, commit rules, and prompt-injection guardrails
 ├── eslint.config.js        # Type-aware, Lit, and security lint rules (noInlineConfig)

@@ -32,7 +32,7 @@ export const assets = {
 } as const;
 
 export const renderPages = (template: string, siteUrl: string) =>
-  renderLocalizedPages(template, siteUrl, prod.outDir);
+  renderLocalizedPages({ template, siteUrl, outDir: prod.outDir });
 
 export const renderSiteFiles = (siteUrl: string) =>
   renderRootFiles(siteUrl, prod.outDir);

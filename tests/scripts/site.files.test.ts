@@ -29,14 +29,14 @@ void describe('Given a site URL', () => {
 
   void it('When rendering locale pages, Then Open Graph tags are present', () => {
     const template = '<html lang="en"><head><title>t</title><meta name="description" content="d"></head></html>';
-    for (const page of renderPages(template, siteUrl, 'dist')) {
+    for (const page of renderPages({ template, siteUrl, outDir: 'dist' })) {
       assert.match(page.html, /property="og:title"/);
     }
   });
 
   void it('When rendering locale pages, Then og:locale uses the language_TERRITORY format', () => {
     const template = '<html lang="en"><head><title>t</title><meta name="description" content="d"></head></html>';
-    const pages = renderPages(template, siteUrl, 'dist');
+    const pages = renderPages({ template, siteUrl, outDir: 'dist' });
     const htmlOf = (locale: string): string => pages.find(({ dir }) => dir === `dist/${locale}`)?.html ?? '';
     assert.match(htmlOf('en'), /property="og:locale" content="en_US"/);
     assert.match(htmlOf('zh-TW'), /property="og:locale" content="zh_TW"/);

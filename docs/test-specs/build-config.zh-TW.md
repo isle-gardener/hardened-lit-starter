@@ -17,6 +17,12 @@
 - When 檢查各語系頁面的 canonical，Then 指向自己的完整網址
 - When 檢查各語系頁面的 hreflang，Then 列出所有語系與 x-default
 
+## Given a page in a nested folder
+多層資料夾的頁面
+
+- When 產出該頁，Then 資料夾、資源路徑、網址與標題都依該頁設定
+- When 組合巢狀頁面的完整網址，Then 網址包含語系與頁面路徑
+
 ## Given a template missing a required tag
 缺少必要標籤的樣板
 
