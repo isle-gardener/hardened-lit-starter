@@ -66,7 +66,7 @@ function openGraph({ url, locale, title, description }: PageText): string {
 
 // ---- One page ----
 
-function pageText({ siteUrl, locale, page }: PageTarget): PageText {
+function getPageText({ siteUrl, locale, page }: PageTarget): PageText {
   const messages = catalogs.get(locale);
   if (!messages) throw new Error(`Missing dictionary for locale: ${locale}`);
   return {
@@ -79,7 +79,7 @@ function pageText({ siteUrl, locale, page }: PageTarget): PageText {
 
 function renderPage(template: string, target: PageTarget): string {
   const { locale, page } = target;
-  const text = pageText(target);
+  const text = getPageText(target);
 
   let html = template.replaceAll('="./', `="${rootPrefix(page.path)}`);
   // Match the <html> tag only, so hreflang="en" can never be mistaken for it.
@@ -102,11 +102,22 @@ interface RenderPagesOptions {
   pageList?: readonly PageDefinition[];
 }
 
-export function renderPages({ template, siteUrl, outDir, pageList = pages }: RenderPagesOptions) {
+export interface RenderedPage {
+  dir: string;
+  file: string;
+  html: string;
+}
+
+export function renderPages({
+  template,
+  siteUrl,
+  outDir,
+  pageList = pages,
+}: RenderPagesOptions): RenderedPage[] {
   return locales.flatMap((locale) =>
     pageList.map((page) => {
-      const folders = page.path.split('/').filter(Boolean);
-      const dir = [outDir, locale, ...folders].join('/');
+      const folderSegments = page.path.split('/').filter(Boolean);
+      const dir = [outDir, locale, ...folderSegments].join('/');
       const html = renderPage(template, { siteUrl, locale, page });
       return { dir, file: `${dir}/index.html`, html };
     }),

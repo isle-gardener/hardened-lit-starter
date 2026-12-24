@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { prod, renderPages } from '../../scripts/build-config.ts';
-import { renderPages as renderLocalePages } from '../../scripts/build-locale-pages.ts';
+import { pageUrl, renderPages as renderLocalePages } from '../../scripts/build-locale-pages.ts';
 import { defaultLocale, locales } from '../../src/shared/system-messages/supported-locales.ts';
 import { SYS_KEYS, type MessageKey } from '../../src/shared/system-messages/keys.ts';
 import { en } from '../../src/shared/system-messages/en/index.ts';
@@ -108,6 +108,10 @@ void describe('Given a page in a nested folder', () => {
     assert.ok(page.html.includes(`<link rel="canonical" href="${siteUrl}/en/docs/intro/">`));
     assert.ok(page.html.includes(`<title>${en[SYS_KEYS.HOME.TITLE]}</title>`));
     assert.ok(page.html.includes('data-page="intro"'));
+  });
+
+  void it('When building its absolute URL, Then it includes the locale and nested path', () => {
+    assert.equal(pageUrl(siteUrl, 'en', nested.path), `${siteUrl}/en/docs/intro/`);
   });
 });
 

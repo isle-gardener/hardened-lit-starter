@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { findPage, localeHref, pages } from '../../src/shared/pages.ts';
+import { findPage, localeHref, pages, rootPrefix } from '../../src/shared/pages.ts';
 
 void describe('Given the page registry', () => {
   void it('When checking the entries, Then names and paths are unique', () => {
@@ -19,6 +19,11 @@ void describe('Given the page registry', () => {
   void it('When looking up an unknown name, Then the home page is returned', () => {
     assert.equal(findPage(undefined).name, 'home');
     assert.equal(findPage('missing').name, 'home');
+  });
+
+  void it('When calculating the root prefix for a nested page, Then it includes the locale and each nested folder', () => {
+    assert.equal(rootPrefix(''), '../');
+    assert.equal(rootPrefix('docs/intro/'), '../../../');
   });
 
   void it('When linking to another locale, Then the link keeps the same page', () => {
