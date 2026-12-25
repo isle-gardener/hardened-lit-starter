@@ -29,6 +29,6 @@
     "eslint-plugin-lit": "2.4.0",
     "eslint-plugin-security": "4.2.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   }
 }
