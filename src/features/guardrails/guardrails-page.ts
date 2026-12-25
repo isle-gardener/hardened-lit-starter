@@ -1,9 +1,9 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { SYS_KEYS, t, type MessageKey } from '../shared/system-messages/index.ts';
-import { homePageStyles } from './home-page.styles.ts';
-import '../components/language-switch.ts';
-import '../components/feature-card.ts';
+import { SYS_KEYS, t, type MessageKey } from '../../shared/system-messages/index.ts';
+import { homePageStyles } from './guardrails.styles.ts';
+import '../../components/language-switch.ts';
+import '../../components/feature-card.ts';
 
 const { HOME } = SYS_KEYS;
 
@@ -14,7 +14,7 @@ const features: { title: MessageKey; description: MessageKey }[] = [
   { title: HOME.CONTAINER_TITLE, description: HOME.CONTAINER_DESCRIPTION },
 ];
 
-@customElement('home-page')
+@customElement('guardrails-page')
 export class HomePage extends LitElement {
   static override styles = homePageStyles;
 
